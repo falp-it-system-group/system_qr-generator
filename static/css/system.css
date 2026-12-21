@@ -139,3 +139,9 @@
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
   background: #fff;
 }
+.system-qr-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}

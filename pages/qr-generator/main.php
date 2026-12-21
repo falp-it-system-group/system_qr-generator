@@ -3,7 +3,6 @@
 $qrLogoDir = 'system_image';
 ?>
 
-<link rel="stylesheet" href="<?php echo $system; ?>/static/css/qr_generator.css">
 
 <div class="container-fluid">
     <div class="row">
@@ -11,7 +10,10 @@ $qrLogoDir = 'system_image';
             <div class="user-select-none">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <h4 class="d-flex align-items-center text-left fw-bold mb-0">
-                        <i class="fa-solid fa-qrcode fs-6 me-1" aria-hidden="true"></i>
+                        <img
+                            src="<?php echo $system; ?>/static/img/system-qr-logo.png"
+                            alt="System QR Generator Logo"
+                            class="system-qr-logo me-2">
                         System QR Generator
                     </h4>
                 </div>
@@ -406,7 +408,10 @@ $qrLogoDir = 'system_image';
             const imgs = [...document.querySelectorAll('#qrGrid canvas')]
                 .map(c => `<div class="c"><img src="${c.toDataURL('image/png')}"></div>`).join('');
             const w = window.open('', '_blank', 'width=900,height=700');
-            if (!w) { alert('Please allow pop-ups to print.'); return; }
+            if (!w) {
+                alert('Please allow pop-ups to print.');
+                return;
+            }
             w.document.write(`<!DOCTYPE html><html><head><title>System QR</title>
                 <style>
                     @page { margin: 10mm; }

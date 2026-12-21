@@ -68,7 +68,7 @@ if (strcasecmp($current_fullname, 'Seisuke Mizukawa') === 0) {
                     ?>">
 
             <div class="brand-mark">
-                <img src="<?php echo $system . "/static/img/process-design.png" ?>" alt="System Logo" draggable="false">
+                <img src="<?php echo $system . "/static/img/system-qr-logo.png" ?>" alt="System Logo" draggable="false">
             </div>
 
             <div class="brand-text">

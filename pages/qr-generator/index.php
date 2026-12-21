@@ -14,7 +14,7 @@ include '../../api/common/db_connection_finex.php';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Systems | QR Generator</title>
-    <link rel="icon" href="<?php echo $system; ?>/static/img/process-design.png" type="image/x-icon">
+    <link rel="icon" href="<?php echo $system; ?>/static/img/system-qr-logo.png" type="image/x-icon">
     <?php
     include '../../api/common/imports.php';
     load_css_import();
