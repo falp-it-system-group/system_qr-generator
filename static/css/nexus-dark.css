@@ -1,0 +1,2191 @@
+/* =========================================================
+   NEXUS DARK THEME OVERRIDES
+   Load AFTER your main nexus css.
+   Works with <html data-bs-theme="dark"> and data-theme="dark"
+   ========================================================= */
+
+:root[data-bs-theme="dark"],
+:root[data-theme="dark"],
+[data-bs-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---- surfaces ---- */
+  --nx-bg: #0d1117;
+  --nx-surface: #040507;
+  --nx-surface-2: #1c2128;
+  --nx-surface-3: #21262d;
+  --nx-border: #30363d;
+  --nx-border-soft: #262c34;
+  --nx-hover: #21262d;
+
+  /* ---- text ---- */
+  --nx-text: #e6edf3;
+  --nx-text-2: #c9d1d9;
+  --nx-muted: #8b949e;
+  --nx-subtle: #6e7681;
+
+  /* ---- accents ---- */
+  --nx-primary: #58a6ff;
+  --nx-primary-solid: #1f6feb;
+  --nx-primary-soft: rgba(56, 139, 253, 0.15);
+  --nx-primary-border: rgba(56, 139, 253, 0.4);
+  --nx-success: #3fb950;
+  --nx-success-soft: rgba(46, 160, 67, 0.15);
+  --nx-success-border: rgba(46, 160, 67, 0.4);
+  --nx-warning: #d29922;
+  --nx-warning-soft: rgba(187, 128, 9, 0.15);
+  --nx-warning-border: rgba(187, 128, 9, 0.4);
+  --nx-danger: #f85149;
+  --nx-danger-soft: rgba(248, 81, 73, 0.15);
+  --nx-danger-border: rgba(248, 81, 73, 0.4);
+  --nx-purple: #a371f7;
+  --nx-purple-soft: rgba(163, 113, 247, 0.15);
+
+  /* ---- remap existing token systems ---- */
+  /* cards */
+  --nexus-card-bg: var(--nx-surface);
+  --nexus-card-border: var(--nx-border);
+  --nexus-card-border-light: var(--nx-border-soft);
+  --nexus-card-text: var(--nx-text);
+  --nexus-card-text-secondary: var(--nx-text-2);
+  --nexus-card-muted: var(--nx-muted);
+  --nexus-card-subtle: var(--nx-subtle);
+  --nexus-card-surface: var(--nx-surface-2);
+  --nexus-card-surface-hover: var(--nx-surface-3);
+  --nexus-card-primary: var(--nx-primary);
+  --nexus-card-success: var(--nx-success);
+  --nexus-card-warning: var(--nx-warning);
+  --nexus-card-danger: var(--nx-danger);
+  --nexus-card-info: var(--nx-primary);
+  --nexus-card-primary-soft: var(--nx-primary-soft);
+  --nexus-card-success-soft: var(--nx-success-soft);
+  --nexus-card-warning-soft: var(--nx-warning-soft);
+  --nexus-card-danger-soft: var(--nx-danger-soft);
+  --nexus-card-info-soft: var(--nx-primary-soft);
+  --nexus-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --nexus-card-shadow-hover: 0 3px 10px rgba(0, 0, 0, 0.5);
+
+  /* alerts */
+  --nexus-alert-primary-bg: var(--nx-primary-soft);
+  --nexus-alert-primary-border: var(--nx-primary-border);
+  --nexus-alert-primary-text: var(--nx-primary);
+  --nexus-alert-success-bg: var(--nx-success-soft);
+  --nexus-alert-success-border: var(--nx-success-border);
+  --nexus-alert-success-text: var(--nx-success);
+  --nexus-alert-warning-bg: var(--nx-warning-soft);
+  --nexus-alert-warning-border: var(--nx-warning-border);
+  --nexus-alert-warning-text: var(--nx-warning);
+  --nexus-alert-danger-bg: var(--nx-danger-soft);
+  --nexus-alert-danger-border: var(--nx-danger-border);
+  --nexus-alert-danger-text: var(--nx-danger);
+  --nexus-alert-info-bg: var(--nx-primary-soft);
+  --nexus-alert-info-border: var(--nx-primary-border);
+  --nexus-alert-info-text: var(--nx-primary);
+  --nexus-alert-title-color: var(--nx-text);
+  --nexus-alert-text-color: var(--nx-text-2);
+
+  /* toasts */
+  --nexus-toast-bg: var(--nx-surface);
+  --nexus-toast-border: var(--nx-border);
+  --nexus-toast-text: var(--nx-text);
+  --nexus-toast-muted: var(--nx-muted);
+  --nexus-toast-primary-bg: var(--nx-primary-soft);
+  --nexus-toast-primary-border: var(--nx-primary-border);
+  --nexus-toast-primary-color: var(--nx-primary);
+  --nexus-toast-success-bg: var(--nx-success-soft);
+  --nexus-toast-success-border: var(--nx-success-border);
+  --nexus-toast-success-color: var(--nx-success);
+  --nexus-toast-warning-bg: var(--nx-warning-soft);
+  --nexus-toast-warning-border: var(--nx-warning-border);
+  --nexus-toast-warning-color: var(--nx-warning);
+  --nexus-toast-danger-bg: var(--nx-danger-soft);
+  --nexus-toast-danger-border: var(--nx-danger-border);
+  --nexus-toast-danger-color: var(--nx-danger);
+  --nexus-toast-info-bg: var(--nx-primary-soft);
+  --nexus-toast-info-border: var(--nx-primary-border);
+  --nexus-toast-info-color: var(--nx-primary);
+
+  /* modals */
+  --nexus-modal-text: var(--nx-text);
+  --nexus-modal-muted: var(--nx-muted);
+  --nexus-modal-border: var(--nx-border);
+  --nexus-modal-border-light: var(--nx-border-soft);
+  --nexus-modal-surface: var(--nx-surface);
+  --nexus-modal-surface-alt: var(--nx-surface-2);
+  --nexus-modal-primary: var(--nx-primary-solid);
+  --nexus-modal-primary-hover: #388bfd;
+  --nexus-modal-success: var(--nx-success);
+  --nexus-modal-warning: var(--nx-warning);
+  --nexus-modal-danger: var(--nx-danger);
+
+  /* forms */
+  --nexus-form-bg: var(--nx-bg);
+  --nexus-form-bg-disabled: var(--nx-surface-2);
+  --nexus-form-text: var(--nx-text);
+  --nexus-form-placeholder: var(--nx-subtle);
+  --nexus-form-border: var(--nx-border);
+  --nexus-form-border-hover: #484f58;
+  --nexus-form-border-focus: var(--nx-primary);
+  --nexus-form-muted: var(--nx-muted);
+  --nexus-form-success: var(--nx-success);
+  --nexus-form-danger: var(--nx-danger);
+  --nexus-form-focus-ring: 0 0 0 3px rgba(56, 139, 253, 0.25);
+
+  /* buttons */
+  --nexus-btn-text: var(--nx-text);
+  --nexus-btn-muted: var(--nx-muted);
+  --nexus-btn-border: var(--nx-border);
+  --nexus-btn-border-hover: #484f58;
+  --nexus-btn-bg: var(--nx-surface-3);
+  --nexus-btn-bg-hover: #30363d;
+  --nexus-btn-bg-active: #3a424b;
+  --nexus-btn-light-bg: var(--nx-surface-3);
+  --nexus-btn-light-bg-hover: #30363d;
+  --nexus-btn-light-bg-active: #3a424b;
+  --nexus-btn-light-border: var(--nx-border);
+  --nexus-btn-dark-bg: #e6edf3;
+  --nexus-btn-primary-bg: var(--nx-primary-solid);
+  --nexus-btn-primary-border: var(--nx-primary-solid);
+  --nexus-btn-focus-ring: 0 0 0 3px rgba(56, 139, 253, 0.3);
+  --nexus-btn-outline-primary-text: var(--nx-primary);
+  --nexus-btn-outline-primary-border: var(--nx-primary);
+  --nexus-btn-outline-success-text: var(--nx-success);
+  --nexus-btn-outline-success-border: var(--nx-success);
+  --nexus-btn-outline-danger-text: var(--nx-danger);
+  --nexus-btn-outline-danger-border: var(--nx-danger);
+  --nexus-btn-outline-warning-text: var(--nx-warning);
+  --nexus-btn-outline-warning-border: var(--nx-warning);
+  --nexus-btn-outline-info-text: #39c5cf;
+  --nexus-btn-outline-info-border: #39c5cf;
+  --nexus-btn-outline-secondary-text: var(--nx-text);
+  --nexus-btn-outline-secondary-border: var(--nx-border);
+  --nexus-btn-outline-secondary-hover-bg: var(--nx-surface-3);
+  --nexus-btn-outline-dark-text: var(--nx-text);
+  --nexus-btn-outline-dark-border: var(--nx-text-2);
+  --nexus-btn-outline-dark-hover-bg: var(--nx-text);
+
+  /* dropdown */
+  --nexus-dropdown-bg: var(--nx-surface);
+  --nexus-dropdown-border: var(--nx-border);
+  --nexus-dropdown-border-light: var(--nx-border-soft);
+  --nexus-dropdown-text: var(--nx-text);
+  --nexus-dropdown-muted: var(--nx-muted);
+  --nexus-dropdown-hover: var(--nx-hover);
+  --nexus-dropdown-active: var(--nx-primary-soft);
+  --nexus-dropdown-primary: var(--nx-primary);
+  --nexus-dropdown-danger: var(--nx-danger);
+  --nexus-dropdown-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* badges */
+  --nexus-badge-primary-bg: var(--nx-primary-soft);
+  --nexus-badge-primary-border: var(--nx-primary-border);
+  --nexus-badge-primary-text: var(--nx-primary);
+  --nexus-badge-secondary-bg: var(--nx-surface-3);
+  --nexus-badge-secondary-border: var(--nx-border);
+  --nexus-badge-secondary-text: var(--nx-muted);
+  --nexus-badge-success-bg: var(--nx-success-soft);
+  --nexus-badge-success-border: var(--nx-success-border);
+  --nexus-badge-success-text: var(--nx-success);
+  --nexus-badge-danger-bg: var(--nx-danger-soft);
+  --nexus-badge-danger-border: var(--nx-danger-border);
+  --nexus-badge-danger-text: var(--nx-danger);
+  --nexus-badge-warning-bg: var(--nx-warning-soft);
+  --nexus-badge-warning-border: var(--nx-warning-border);
+  --nexus-badge-warning-text: var(--nx-warning);
+  --nexus-badge-info-bg: var(--nx-primary-soft);
+  --nexus-badge-info-border: var(--nx-primary-border);
+  --nexus-badge-info-text: var(--nx-primary);
+  --nexus-badge-light-bg: var(--nx-surface-3);
+  --nexus-badge-light-border: var(--nx-border);
+  --nexus-badge-light-text: var(--nx-muted);
+  --nexus-badge-dark-bg: #e6edf3;
+  --nexus-badge-dark-border: #e6edf3;
+  --nexus-badge-dark-text: #0d1117;
+
+  /* pagination / progress / loading / offcanvas */
+  --nexus-pagination-bg: var(--nx-surface);
+  --nexus-pagination-border: var(--nx-border);
+  --nexus-pagination-border-hover: #484f58;
+  --nexus-pagination-text: var(--nx-text);
+  --nexus-pagination-text-muted: var(--nx-muted);
+  --nexus-pagination-hover-bg: var(--nx-hover);
+  --nexus-pagination-active-bg: var(--nx-primary-solid);
+  --nexus-pagination-disabled-bg: var(--nx-surface-2);
+  --nexus-pagination-disabled-text: var(--nx-subtle);
+
+  --nexus-progress-bg: var(--nx-surface-3);
+  --nexus-progress-border: var(--nx-border);
+  --nexus-progress-primary: var(--nx-primary-solid);
+  --nexus-progress-success: var(--nx-success);
+  --nexus-progress-warning: var(--nx-warning);
+  --nexus-progress-danger: var(--nx-danger);
+  --nexus-progress-text: var(--nx-text);
+  --nexus-progress-text-muted: var(--nx-muted);
+
+  --nexus-loading-bg: var(--nx-surface);
+  --nexus-loading-surface: var(--nx-surface-2);
+  --nexus-loading-border: var(--nx-border);
+  --nexus-loading-border-light: var(--nx-border-soft);
+  --nexus-loading-text: var(--nx-text);
+  --nexus-loading-text-muted: var(--nx-muted);
+  --nexus-loading-text-light: var(--nx-subtle);
+  --nexus-loading-primary: var(--nx-primary);
+  --nexus-loading-primary-soft: var(--nx-primary-soft);
+
+  --nexus-offcanvas-bg: var(--nx-surface);
+  --nexus-offcanvas-border: var(--nx-border);
+  --nexus-offcanvas-border-light: var(--nx-border-soft);
+  --nexus-offcanvas-text: var(--nx-text);
+  --nexus-offcanvas-text-muted: var(--nx-muted);
+  --nexus-offcanvas-text-light: var(--nx-subtle);
+  --nexus-offcanvas-primary: var(--nx-primary);
+  --nexus-offcanvas-primary-soft: var(--nx-primary-soft);
+  --nexus-offcanvas-hover: var(--nx-hover);
+  --nexus-offcanvas-active: var(--nx-primary-soft);
+  --nexus-offcanvas-success: var(--nx-success);
+
+  /* tabs */
+  --nexus-tabs-text: var(--nx-muted);
+  --nexus-tabs-text-hover: var(--nx-text);
+  --nexus-tabs-text-active: var(--nx-primary);
+  --nexus-tabs-border: var(--nx-border);
+  --nexus-tabs-border-light: var(--nx-border-soft);
+  --nexus-tabs-active-bg: var(--nx-bg);
+  --nexus-tabs-hover-bg: var(--nx-surface);
+  --nexus-tabs-pill-bg: var(--nx-surface-3);
+  --nexus-tabs-pill-active-bg: var(--nx-primary-solid);
+  --nexus-tabs-badge-bg: #30363d;
+  --nexus-tabs-badge-text: var(--nx-muted);
+
+  /* checkbox / radio */
+  --nexus-check-border: #484f58;
+  --nexus-check-border-hover: #6e7681;
+  --nexus-check-bg: var(--nx-bg);
+  --nexus-check-primary: var(--nx-primary-solid);
+  --nexus-check-text: var(--nx-text);
+  --nexus-check-muted: var(--nx-muted);
+  --nexus-radio-border: #484f58;
+  --nexus-radio-border-hover: #6e7681;
+  --nexus-radio-bg: var(--nx-bg);
+  --nexus-radio-primary: var(--nx-primary);
+  --nexus-radio-text: var(--nx-text);
+  --nexus-radio-muted: var(--nx-muted);
+
+  /* generic nexus tokens */
+  --nexus-surface: var(--nx-surface);
+  --nexus-surface-muted: var(--nx-surface-2);
+  --nexus-surface-subtle: var(--nx-surface-2);
+  --nexus-border: var(--nx-border);
+  --nexus-border-strong: #484f58;
+  --nexus-text-primary: var(--nx-text);
+  --nexus-text-secondary: var(--nx-muted);
+  --nexus-text-muted: var(--nx-subtle);
+  --nexus-success-soft: var(--nx-success-soft);
+  --nexus-danger-soft: var(--nx-danger-soft);
+  --nexus-warning-soft: var(--nx-warning-soft);
+  --nexus-info-soft: var(--nx-primary-soft);
+
+  /* favourites */
+  --nexus-fav-bg: var(--nx-surface);
+  --nexus-fav-border: var(--nx-border);
+  --nexus-fav-border-light: var(--nx-border-soft);
+  --nexus-fav-text: var(--nx-text);
+  --nexus-fav-muted: var(--nx-muted);
+  --nexus-fav-blue: var(--nx-primary);
+  --nexus-fav-blue-soft: var(--nx-primary-soft);
+  --nexus-fav-green: var(--nx-success);
+  --nexus-fav-green-soft: var(--nx-success-soft);
+  --nexus-fav-orange: var(--nx-warning);
+  --nexus-fav-orange-soft: var(--nx-warning-soft);
+  --nexus-fav-purple: var(--nx-purple);
+  --nexus-fav-purple-soft: var(--nx-purple-soft);
+  --nexus-fav-red: var(--nx-danger);
+  --nexus-fav-red-soft: var(--nx-danger-soft);
+
+  /* vars used by your page-level css but never defined */
+  --github-text: var(--nx-text);
+  --github-muted: var(--nx-muted);
+  --github-border: var(--nx-border);
+  --github-surface: var(--nx-surface);
+  --github-icon-bg: var(--nx-surface-3);
+  --github-blue: var(--nx-primary);
+
+  /* bootstrap 5.3 */
+  --bs-body-bg: var(--nx-bg);
+  --bs-body-color: var(--nx-text);
+  --bs-border-color: var(--nx-border);
+  --bs-secondary-color: var(--nx-muted);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+html[data-bs-theme="dark"],
+html[data-theme="dark"],
+body[data-bs-theme="dark"],
+body[data-theme="dark"],
+[data-bs-theme="dark"] body,
+[data-theme="dark"] body,
+[data-bs-theme="dark"] .app-content,
+[data-theme="dark"] .app-content {
+  background: var(--nx-bg);
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb,
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb:hover,
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================================
+   ALERTS  (fixes the unreadable info banner)
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-alert,
+[data-theme="dark"] .nexus-alert {
+  color: var(--nx-text-2);
+}
+
+[data-bs-theme="dark"] .nexus-alert .nexus-alert-content strong,
+[data-theme="dark"] .nexus-alert .nexus-alert-content strong {
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-alert .nexus-alert-content span,
+[data-bs-theme="dark"] .nexus-alert > span,
+[data-theme="dark"] .nexus-alert .nexus-alert-content span,
+[data-theme="dark"] .nexus-alert > span {
+  color: var(--nx-text-2);
+}
+
+[data-bs-theme="dark"] .nexus-alert-dismissible .btn-close,
+[data-theme="dark"] .nexus-alert-dismissible .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* if you use plain Bootstrap alerts with a custom background */
+[data-bs-theme="dark"] .alert-info,
+[data-theme="dark"] .alert-info {
+  background: var(--nx-primary-soft);
+  border-color: var(--nx-primary-border);
+  color: var(--nx-text-2);
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-card,
+[data-theme="dark"] .nexus-card {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-card .card-header,
+[data-bs-theme="dark"] .nexus-card .card-footer,
+[data-theme="dark"] .nexus-card .card-header,
+[data-theme="dark"] .nexus-card .card-footer {
+  background: var(--nx-surface);
+  border-color: var(--nx-border-soft);
+}
+
+[data-bs-theme="dark"] .nexus-card-title,
+[data-theme="dark"] .nexus-card-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-card-description,
+[data-theme="dark"] .nexus-card-description {
+  color: var(--nx-muted);
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-table,
+[data-bs-theme="dark"] .nexus-table-advanced,
+[data-bs-theme="dark"] .nexus-table-compact,
+[data-bs-theme="dark"] .nexus-responsive-table,
+[data-bs-theme="dark"] .nexus-account-table,
+[data-theme="dark"] .nexus-table,
+[data-theme="dark"] .nexus-table-advanced,
+[data-theme="dark"] .nexus-table-compact,
+[data-theme="dark"] .nexus-responsive-table,
+[data-theme="dark"] .nexus-account-table {
+  background: var(--nx-bg);
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-table th,
+[data-bs-theme="dark"] .nexus-table-advanced th,
+[data-bs-theme="dark"] .nexus-table-compact th,
+[data-bs-theme="dark"] .nexus-responsive-table thead th,
+[data-bs-theme="dark"] .nexus-account-table thead th,
+[data-theme="dark"] .nexus-table th,
+[data-theme="dark"] .nexus-table-advanced th,
+[data-theme="dark"] .nexus-table-compact th,
+[data-theme="dark"] .nexus-responsive-table thead th,
+[data-theme="dark"] .nexus-account-table thead th {
+  background: var(--nx-surface);
+  color: var(--nx-text-2);
+  border-bottom-color: var(--nx-border);
+}
+
+[data-bs-theme="dark"] .nexus-table td,
+[data-bs-theme="dark"] .nexus-table-advanced td,
+[data-bs-theme="dark"] .nexus-table-compact td,
+[data-bs-theme="dark"] .nexus-responsive-table tbody td,
+[data-bs-theme="dark"] .nexus-account-table tbody td,
+[data-theme="dark"] .nexus-table td,
+[data-theme="dark"] .nexus-table-advanced td,
+[data-theme="dark"] .nexus-table-compact td,
+[data-theme="dark"] .nexus-responsive-table tbody td,
+[data-theme="dark"] .nexus-account-table tbody td {
+  color: var(--nx-text);
+  border-bottom-color: var(--nx-border-soft);
+  background-color: transparent;
+}
+
+[data-bs-theme="dark"] .nexus-table tbody tr:hover td,
+[data-bs-theme="dark"] .nexus-table-hover tbody tr:hover td,
+[data-bs-theme="dark"] .nexus-table-advanced tbody tr:hover,
+[data-bs-theme="dark"] .nexus-table-compact tbody tr:hover,
+[data-bs-theme="dark"] .nexus-responsive-table tbody tr:hover,
+[data-bs-theme="dark"] .nexus-account-table tbody tr:hover,
+[data-theme="dark"] .nexus-table tbody tr:hover td,
+[data-theme="dark"] .nexus-table-hover tbody tr:hover td,
+[data-theme="dark"] .nexus-table-advanced tbody tr:hover,
+[data-theme="dark"] .nexus-table-compact tbody tr:hover,
+[data-theme="dark"] .nexus-responsive-table tbody tr:hover,
+[data-theme="dark"] .nexus-account-table tbody tr:hover {
+  background: var(--nx-hover);
+}
+
+[data-bs-theme="dark"] .nexus-table-striped tbody tr:nth-child(even) td,
+[data-theme="dark"] .nexus-table-striped tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+[data-bs-theme="dark"] .nexus-table-toolbar,
+[data-bs-theme="dark"] .nexus-table-footer,
+[data-theme="dark"] .nexus-table-toolbar,
+[data-theme="dark"] .nexus-table-footer {
+  border-color: var(--nx-border);
+  background: transparent;
+}
+
+[data-bs-theme="dark"] .nexus-table-scroll,
+[data-bs-theme="dark"] .nexus-table-sticky-wrapper,
+[data-theme="dark"] .nexus-table-scroll,
+[data-theme="dark"] .nexus-table-sticky-wrapper {
+  border-color: var(--nx-border);
+}
+
+[data-bs-theme="dark"] .nexus-table-sticky-wrapper thead th,
+[data-theme="dark"] .nexus-table-sticky-wrapper thead th {
+  box-shadow: 0 1px 0 var(--nx-border);
+}
+
+[data-bs-theme="dark"] .nexus-table-group-row td,
+[data-theme="dark"] .nexus-table-group-row td {
+  background: var(--nx-surface-2);
+  color: var(--nx-text);
+  border-color: var(--nx-border);
+}
+
+[data-bs-theme="dark"] .nexus-detail-row td,
+[data-bs-theme="dark"] .nexus-detail-row,
+[data-theme="dark"] .nexus-detail-row td {
+  background: var(--nx-surface-2);
+  border-bottom-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .nexus-detail-value,
+[data-theme="dark"] .nexus-detail-value {
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-table-row-disabled,
+[data-theme="dark"] .nexus-table-row-disabled {
+  background-color: var(--nx-surface-2);
+}
+
+[data-bs-theme="dark"] .nexus-selection-table tbody tr.is-selected,
+[data-theme="dark"] .nexus-selection-table tbody tr.is-selected {
+  background-color: var(--nx-primary-soft);
+}
+[data-bs-theme="dark"] .nexus-selection-table tbody tr.is-selected:hover,
+[data-theme="dark"] .nexus-selection-table tbody tr.is-selected:hover {
+  background-color: rgba(56, 139, 253, 0.22);
+}
+[data-bs-theme="dark"] .nexus-selection-toolbar,
+[data-theme="dark"] .nexus-selection-toolbar {
+  background: var(--nx-surface-2);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .nexus-selection-toolbar.is-empty,
+[data-theme="dark"] .nexus-selection-toolbar.is-empty {
+  background: var(--nx-surface);
+}
+[data-bs-theme="dark"] .nexus-selection-count,
+[data-theme="dark"] .nexus-selection-count {
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-table-state-title,
+[data-theme="dark"] .nexus-table-state-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-table-state-text,
+[data-theme="dark"] .nexus-table-state-text {
+  color: var(--nx-muted);
+}
+
+[data-bs-theme="dark"] .nexus-sort-button:hover,
+[data-theme="dark"] .nexus-sort-button:hover {
+  background-color: var(--nx-surface-3);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"]
+  .nexus-table-sortable
+  th[data-sort-direction]
+  .nexus-sort-button,
+[data-theme="dark"]
+  .nexus-table-sortable
+  th[data-sort-direction]
+  .nexus-sort-button {
+  color: var(--nx-primary);
+  background-color: var(--nx-primary-soft);
+}
+
+/* Bootstrap .table fallback (DataTables etc.) */
+[data-bs-theme="dark"] .table,
+[data-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--nx-text);
+  --bs-table-border-color: var(--nx-border-soft);
+  --bs-table-hover-bg: var(--nx-hover);
+  --bs-table-hover-color: var(--nx-text);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+  --bs-table-striped-color: var(--nx-text);
+}
+
+/* DataTables search / length / info / pagination */
+[data-bs-theme="dark"] .dataTables_wrapper,
+[data-bs-theme="dark"] .dataTables_wrapper label,
+[data-bs-theme="dark"] .dataTables_info,
+[data-bs-theme="dark"] .dt-container,
+[data-bs-theme="dark"] .dt-container label,
+[data-bs-theme="dark"] .dt-info,
+[data-theme="dark"] .dataTables_wrapper,
+[data-theme="dark"] .dataTables_wrapper label,
+[data-theme="dark"] .dataTables_info,
+[data-theme="dark"] .dt-container,
+[data-theme="dark"] .dt-container label,
+[data-theme="dark"] .dt-info {
+  color: var(--nx-text-2);
+}
+
+[data-bs-theme="dark"] .dataTables_wrapper input,
+[data-bs-theme="dark"] .dataTables_wrapper select,
+[data-bs-theme="dark"] .dt-container input,
+[data-bs-theme="dark"] .dt-container select,
+[data-theme="dark"] .dataTables_wrapper input,
+[data-theme="dark"] .dataTables_wrapper select,
+[data-theme="dark"] .dt-container input,
+[data-theme="dark"] .dt-container select {
+  background-color: var(--nx-bg);
+  border: 1px solid var(--nx-border);
+  color: var(--nx-text);
+  border-radius: 6px;
+}
+
+[data-bs-theme="dark"] .dataTables_wrapper input:focus,
+[data-bs-theme="dark"] .dt-container input:focus,
+[data-theme="dark"] .dataTables_wrapper input:focus,
+[data-theme="dark"] .dt-container input:focus {
+  border-color: var(--nx-primary);
+  box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.25);
+  outline: none;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-form-control,
+[data-bs-theme="dark"] .nexus-form-select,
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-theme="dark"] .nexus-form-control,
+[data-theme="dark"] .nexus-form-select,
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--nx-bg);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+  box-shadow: none;
+}
+
+[data-bs-theme="dark"] .nexus-form-control::placeholder,
+[data-bs-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .nexus-form-control::placeholder,
+[data-theme="dark"] .form-control::placeholder {
+  color: var(--nx-subtle);
+}
+
+[data-bs-theme="dark"] .nexus-form-control:hover,
+[data-bs-theme="dark"] .nexus-form-select:hover,
+[data-theme="dark"] .nexus-form-control:hover,
+[data-theme="dark"] .nexus-form-select:hover {
+  border-color: #484f58;
+}
+
+[data-bs-theme="dark"] .nexus-form-control:focus,
+[data-bs-theme="dark"] .nexus-form-select:focus,
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus,
+[data-theme="dark"] .nexus-form-control:focus,
+[data-theme="dark"] .nexus-form-select:focus,
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: var(--nx-bg);
+  border-color: var(--nx-primary);
+  color: var(--nx-text);
+  box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.25);
+}
+
+[data-bs-theme="dark"] .nexus-form-control:disabled,
+[data-bs-theme="dark"] .nexus-form-select:disabled,
+[data-bs-theme="dark"] .nexus-form-control:read-only,
+[data-bs-theme="dark"] .form-control:disabled,
+[data-theme="dark"] .nexus-form-control:disabled,
+[data-theme="dark"] .nexus-form-select:disabled,
+[data-theme="dark"] .nexus-form-control:read-only,
+[data-theme="dark"] .form-control:disabled {
+  background-color: var(--nx-surface-2);
+  color: var(--nx-subtle);
+}
+
+[data-bs-theme="dark"] .nexus-form-select,
+[data-theme="dark"] .nexus-form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%238b949e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+
+[data-bs-theme="dark"] .nexus-form-label,
+[data-bs-theme="dark"] .form-label,
+[data-bs-theme="dark"] .nexus-modal .form-label,
+[data-theme="dark"] .nexus-form-label,
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .nexus-modal .form-label {
+  color: var(--nx-text-2);
+}
+
+[data-bs-theme="dark"] .nexus-form-help,
+[data-theme="dark"] .nexus-form-help {
+  color: var(--nx-muted);
+}
+
+[data-bs-theme="dark"] .nexus-input-addon,
+[data-bs-theme="dark"] .input-group-text,
+[data-theme="dark"] .nexus-input-addon,
+[data-theme="dark"] .input-group-text {
+  background: var(--nx-surface-2);
+  border-color: var(--nx-border);
+  color: var(--nx-muted);
+}
+
+[data-bs-theme="dark"] .nexus-input-icon > i,
+[data-bs-theme="dark"] .nexus-filter-search > .bi,
+[data-theme="dark"] .nexus-input-icon > i,
+[data-theme="dark"] .nexus-filter-search > .bi {
+  color: var(--nx-muted);
+}
+
+[data-bs-theme="dark"] .nexus-filter-search .form-control,
+[data-theme="dark"] .nexus-filter-search .form-control {
+  background-color: var(--nx-bg);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-form-control:-webkit-autofill,
+[data-theme="dark"] .nexus-form-control:-webkit-autofill {
+  -webkit-text-fill-color: var(--nx-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--nx-bg) inset;
+}
+
+/* checkbox / radio */
+[data-bs-theme="dark"] .nexus-check input[type="checkbox"],
+[data-bs-theme="dark"] .nexus-check-card input[type="checkbox"],
+[data-bs-theme="dark"] .nexus-radio input[type="radio"],
+[data-bs-theme="dark"] .nexus-radio-card input[type="radio"],
+[data-bs-theme="dark"] .nexus-radio-icon-card input[type="radio"],
+[data-theme="dark"] .nexus-check input[type="checkbox"],
+[data-theme="dark"] .nexus-check-card input[type="checkbox"],
+[data-theme="dark"] .nexus-radio input[type="radio"],
+[data-theme="dark"] .nexus-radio-card input[type="radio"],
+[data-theme="dark"] .nexus-radio-icon-card input[type="radio"] {
+  background-color: var(--nx-bg);
+  border-color: #484f58;
+}
+[data-bs-theme="dark"] .nexus-radio input[type="radio"]:checked,
+[data-bs-theme="dark"] .nexus-radio-card input[type="radio"]:checked,
+[data-bs-theme="dark"] .nexus-radio-icon-card input[type="radio"]:checked,
+[data-theme="dark"] .nexus-radio input[type="radio"]:checked,
+[data-theme="dark"] .nexus-radio-card input[type="radio"]:checked,
+[data-theme="dark"] .nexus-radio-icon-card input[type="radio"]:checked {
+  background-color: var(--nx-bg);
+  border-color: var(--nx-primary);
+}
+[data-bs-theme="dark"] .nexus-check input[type="checkbox"]:checked,
+[data-bs-theme="dark"] .nexus-check-card input[type="checkbox"]:checked,
+[data-theme="dark"] .nexus-check input[type="checkbox"]:checked,
+[data-theme="dark"] .nexus-check-card input[type="checkbox"]:checked {
+  background-color: var(--nx-primary-solid);
+  border-color: var(--nx-primary-solid);
+}
+[data-bs-theme="dark"] .nexus-check input[type="checkbox"]:disabled,
+[data-bs-theme="dark"] .nexus-radio input[type="radio"]:disabled,
+[data-theme="dark"] .nexus-check input[type="checkbox"]:disabled,
+[data-theme="dark"] .nexus-radio input[type="radio"]:disabled {
+  background-color: var(--nx-surface-2);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .nexus-check label,
+[data-bs-theme="dark"] .nexus-radio label,
+[data-theme="dark"] .nexus-check label,
+[data-theme="dark"] .nexus-radio label {
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-check-card,
+[data-bs-theme="dark"] .nexus-radio-card,
+[data-bs-theme="dark"] .nexus-radio-icon-card,
+[data-theme="dark"] .nexus-check-card,
+[data-theme="dark"] .nexus-radio-card,
+[data-theme="dark"] .nexus-radio-icon-card {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .nexus-check-card:hover,
+[data-bs-theme="dark"] .nexus-radio-card:hover,
+[data-bs-theme="dark"] .nexus-radio-icon-card:hover,
+[data-theme="dark"] .nexus-check-card:hover,
+[data-theme="dark"] .nexus-radio-card:hover,
+[data-theme="dark"] .nexus-radio-icon-card:hover {
+  background: var(--nx-hover);
+}
+[data-bs-theme="dark"] .nexus-check-card:has(input:checked),
+[data-bs-theme="dark"] .nexus-radio-card:has(input:checked),
+[data-bs-theme="dark"] .nexus-radio-icon-card:has(input:checked),
+[data-theme="dark"] .nexus-check-card:has(input:checked),
+[data-theme="dark"] .nexus-radio-card:has(input:checked),
+[data-theme="dark"] .nexus-radio-icon-card:has(input:checked) {
+  background: var(--nx-primary-soft);
+  border-color: var(--nx-primary);
+}
+[data-bs-theme="dark"] .nexus-check-card-title,
+[data-bs-theme="dark"] .nexus-radio-card-title,
+[data-theme="dark"] .nexus-check-card-title,
+[data-theme="dark"] .nexus-radio-card-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-radio-icon-symbol,
+[data-theme="dark"] .nexus-radio-icon-symbol {
+  background: var(--nx-surface-3);
+}
+
+/* switches */
+[data-bs-theme="dark"] .nexus-switch .form-check-input,
+[data-theme="dark"] .nexus-switch .form-check-input {
+  background-color: #30363d;
+  border-color: #30363d;
+}
+[data-bs-theme="dark"] .nexus-switch .form-check-input:checked,
+[data-theme="dark"] .nexus-switch .form-check-input:checked {
+  background-color: var(--nx-primary-solid);
+  border-color: var(--nx-primary-solid);
+}
+
+/* =========================================================
+   BUTTONS  (ADD / UPDATE / DELETE toolbar etc.)
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-btn,
+[data-theme="dark"] .nexus-btn {
+  background-color: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+  box-shadow: none;
+}
+[data-bs-theme="dark"] .nexus-btn:hover,
+[data-theme="dark"] .nexus-btn:hover {
+  background-color: #30363d;
+  border-color: #484f58;
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-btn-primary,
+[data-theme="dark"] .nexus-btn-primary {
+  background-color: var(--nx-primary-solid);
+  border-color: var(--nx-primary-solid);
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-primary:hover,
+[data-theme="dark"] .nexus-btn-primary:hover {
+  background-color: #388bfd;
+  border-color: #388bfd;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-success,
+[data-theme="dark"] .nexus-btn-success {
+  background-color: #238636;
+  border-color: #238636;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-success:hover,
+[data-theme="dark"] .nexus-btn-success:hover {
+  background-color: #2ea043;
+  border-color: #2ea043;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-danger,
+[data-theme="dark"] .nexus-btn-danger {
+  background-color: #da3633;
+  border-color: #da3633;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-danger:hover,
+[data-theme="dark"] .nexus-btn-danger:hover {
+  background-color: #f85149;
+  border-color: #f85149;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-warning,
+[data-theme="dark"] .nexus-btn-warning {
+  background-color: #9e6a03;
+  border-color: #9e6a03;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-warning:hover,
+[data-theme="dark"] .nexus-btn-warning:hover {
+  background-color: #bb8009;
+  border-color: #bb8009;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-info,
+[data-theme="dark"] .nexus-btn-info {
+  background-color: #1b7c83;
+  border-color: #1b7c83;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-dark,
+[data-theme="dark"] .nexus-btn-dark {
+  background-color: #e6edf3;
+  border-color: #e6edf3;
+  color: #0d1117;
+}
+[data-bs-theme="dark"] .nexus-btn-dark:hover,
+[data-theme="dark"] .nexus-btn-dark:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0d1117;
+}
+[data-bs-theme="dark"] .nexus-btn-secondary,
+[data-bs-theme="dark"] .nexus-btn-light,
+[data-theme="dark"] .nexus-btn-secondary,
+[data-theme="dark"] .nexus-btn-light {
+  background-color: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+/* outline variants: transparent bg + coloured text, filled on hover */
+[data-bs-theme="dark"] .nexus-btn-outline-primary,
+[data-bs-theme="dark"] .nexus-btn-outline-secondary,
+[data-bs-theme="dark"] .nexus-btn-outline-success,
+[data-bs-theme="dark"] .nexus-btn-outline-danger,
+[data-bs-theme="dark"] .nexus-btn-outline-warning,
+[data-bs-theme="dark"] .nexus-btn-outline-info,
+[data-bs-theme="dark"] .nexus-btn-outline-dark,
+[data-theme="dark"] .nexus-btn-outline-primary,
+[data-theme="dark"] .nexus-btn-outline-secondary,
+[data-theme="dark"] .nexus-btn-outline-success,
+[data-theme="dark"] .nexus-btn-outline-danger,
+[data-theme="dark"] .nexus-btn-outline-warning,
+[data-theme="dark"] .nexus-btn-outline-info,
+[data-theme="dark"] .nexus-btn-outline-dark {
+  background-color: transparent;
+}
+
+[data-bs-theme="dark"] .nexus-btn-outline-primary:hover,
+[data-theme="dark"] .nexus-btn-outline-primary:hover {
+  background-color: var(--nx-primary-solid);
+  border-color: var(--nx-primary-solid);
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-outline-success:hover,
+[data-theme="dark"] .nexus-btn-outline-success:hover {
+  background-color: #238636;
+  border-color: #238636;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-outline-danger:hover,
+[data-theme="dark"] .nexus-btn-outline-danger:hover {
+  background-color: #da3633;
+  border-color: #da3633;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-outline-warning:hover,
+[data-theme="dark"] .nexus-btn-outline-warning:hover {
+  background-color: #9e6a03;
+  border-color: #9e6a03;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-outline-info:hover,
+[data-theme="dark"] .nexus-btn-outline-info:hover {
+  background-color: #1b7c83;
+  border-color: #1b7c83;
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-btn-outline-dark:hover,
+[data-theme="dark"] .nexus-btn-outline-dark:hover {
+  background-color: var(--nx-text);
+  border-color: var(--nx-text);
+  color: #0d1117;
+}
+
+[data-bs-theme="dark"] .nexus-btn:disabled,
+[data-theme="dark"] .nexus-btn:disabled {
+  opacity: 0.45;
+}
+
+/* page-specific buttons */
+[data-bs-theme="dark"] .nexus-btn-violet,
+[data-theme="dark"] .nexus-btn-violet {
+  background: transparent;
+  border-color: var(--nx-purple);
+  color: var(--nx-purple);
+}
+[data-bs-theme="dark"] .nexus-btn-violet:hover,
+[data-theme="dark"] .nexus-btn-violet:hover {
+  background: #8250df;
+  color: #fff;
+}
+
+[data-bs-theme="dark"] .nexus-modal-btn-secondary,
+[data-theme="dark"] .nexus-modal-btn-secondary {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-modal-btn-secondary:hover,
+[data-theme="dark"] .nexus-modal-btn-secondary:hover {
+  background: #30363d;
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-fav-btn-secondary,
+[data-theme="dark"] .nexus-fav-btn-secondary {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .system-action,
+[data-theme="dark"] .system-action {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+/* =========================================================
+   BADGES / STATUS
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-status-success,
+[data-bs-theme="dark"] .nexus-table-badge-success,
+[data-bs-theme="dark"] .nexus-list-status-success,
+[data-bs-theme="dark"] .nexus-status-active,
+[data-theme="dark"] .nexus-status-success,
+[data-theme="dark"] .nexus-table-badge-success,
+[data-theme="dark"] .nexus-list-status-success,
+[data-theme="dark"] .nexus-status-active {
+  background-color: var(--nx-success-soft);
+  border-color: var(--nx-success-border);
+  color: var(--nx-success);
+}
+[data-bs-theme="dark"] .nexus-status-warning,
+[data-bs-theme="dark"] .nexus-status-pending,
+[data-bs-theme="dark"] .nexus-table-badge-warning,
+[data-bs-theme="dark"] .nexus-list-status-warning,
+[data-theme="dark"] .nexus-status-warning,
+[data-theme="dark"] .nexus-status-pending,
+[data-theme="dark"] .nexus-table-badge-warning,
+[data-theme="dark"] .nexus-list-status-warning {
+  background-color: var(--nx-warning-soft);
+  border-color: var(--nx-warning-border);
+  color: var(--nx-warning);
+}
+[data-bs-theme="dark"] .nexus-status-danger,
+[data-bs-theme="dark"] .nexus-status-cancelled,
+[data-bs-theme="dark"] .nexus-table-badge-danger,
+[data-bs-theme="dark"] .nexus-list-status-danger,
+[data-theme="dark"] .nexus-status-danger,
+[data-theme="dark"] .nexus-status-cancelled,
+[data-theme="dark"] .nexus-table-badge-danger,
+[data-theme="dark"] .nexus-list-status-danger {
+  background-color: var(--nx-danger-soft);
+  border-color: var(--nx-danger-border);
+  color: var(--nx-danger);
+}
+[data-bs-theme="dark"] .nexus-status-info,
+[data-bs-theme="dark"] .nexus-status-completed,
+[data-bs-theme="dark"] .nexus-table-badge-info,
+[data-bs-theme="dark"] .nexus-list-status-info,
+[data-theme="dark"] .nexus-status-info,
+[data-theme="dark"] .nexus-status-completed,
+[data-theme="dark"] .nexus-table-badge-info,
+[data-theme="dark"] .nexus-list-status-info {
+  background-color: var(--nx-primary-soft);
+  border-color: var(--nx-primary-border);
+  color: var(--nx-primary);
+}
+[data-bs-theme="dark"] .nexus-status-secondary,
+[data-bs-theme="dark"] .nexus-status-neutral,
+[data-bs-theme="dark"] .nexus-status-dark,
+[data-bs-theme="dark"] .nexus-table-badge-neutral,
+[data-theme="dark"] .nexus-status-secondary,
+[data-theme="dark"] .nexus-status-neutral,
+[data-theme="dark"] .nexus-status-dark,
+[data-theme="dark"] .nexus-table-badge-neutral {
+  background-color: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text-2);
+}
+
+/* (modal status dots use .nexus-status-success etc. as solid dots) */
+[data-bs-theme="dark"] .nexus-status-dot.nexus-status-success,
+[data-theme="dark"] .nexus-status-dot.nexus-status-success {
+  background: var(--nx-success);
+}
+
+/* =========================================================
+   MODALS / SWEETALERT / OFFCANVAS
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-modal .modal-content,
+[data-bs-theme="dark"] .modal-content,
+[data-theme="dark"] .nexus-modal .modal-content,
+[data-theme="dark"] .modal-content {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+[data-bs-theme="dark"] .nexus-modal .modal-header,
+[data-theme="dark"] .nexus-modal .modal-header {
+  background: var(--nx-surface);
+  border-bottom-color: var(--nx-border-soft);
+}
+[data-bs-theme="dark"] .nexus-modal .modal-footer,
+[data-theme="dark"] .nexus-modal .modal-footer {
+  background: var(--nx-surface-2);
+  border-top-color: var(--nx-border-soft);
+}
+[data-bs-theme="dark"] .nexus-modal .modal-title,
+[data-theme="dark"] .nexus-modal .modal-title {
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .btn-close,
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-bs-theme="dark"] .modal-backdrop.show,
+[data-theme="dark"] .modal-backdrop.show {
+  opacity: 0.7;
+}
+
+[data-bs-theme="dark"] .nexus-modal-fullscreen .modal-body,
+[data-bs-theme="dark"] .nexus-fullscreen-modal .modal-content,
+[data-theme="dark"] .nexus-modal-fullscreen .modal-body,
+[data-theme="dark"] .nexus-fullscreen-modal .modal-content {
+  background: var(--nx-bg);
+}
+[data-bs-theme="dark"] .nexus-modal-fullscreen .modal-footer,
+[data-bs-theme="dark"] .nexus-fullscreen-header,
+[data-bs-theme="dark"] .nexus-fullscreen-footer,
+[data-bs-theme="dark"] .nexus-fullscreen-sidebar,
+[data-theme="dark"] .nexus-modal-fullscreen .modal-footer,
+[data-theme="dark"] .nexus-fullscreen-header,
+[data-theme="dark"] .nexus-fullscreen-footer,
+[data-theme="dark"] .nexus-fullscreen-sidebar {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+}
+
+[data-bs-theme="dark"] .nexus-review-card,
+[data-bs-theme="dark"] .nexus-review-description,
+[data-bs-theme="dark"] .nexus-detail-item,
+[data-bs-theme="dark"] .nexus-action-record,
+[data-bs-theme="dark"] .nexus-state-summary,
+[data-bs-theme="dark"] .nexus-alert-summary,
+[data-bs-theme="dark"] .nexus-large-summary,
+[data-bs-theme="dark"] .nexus-large-feature,
+[data-bs-theme="dark"] .nexus-advanced-status-bar,
+[data-bs-theme="dark"] .nexus-update-list,
+[data-bs-theme="dark"] .nexus-session-info,
+[data-bs-theme="dark"] .nexus-state-checklist,
+[data-bs-theme="dark"] .nexus-alert-message,
+[data-bs-theme="dark"] .nexus-alert-maintenance-info,
+[data-bs-theme="dark"] .nexus-responsive-detail,
+[data-bs-theme="dark"] .nexus-responsive-info-item,
+[data-bs-theme="dark"] .nexus-responsive-request-summary,
+[data-bs-theme="dark"] .nexus-large-impact > div,
+[data-bs-theme="dark"] .nexus-advisory-schedule > div,
+[data-bs-theme="dark"] .nexus-note-item,
+[data-theme="dark"] .nexus-review-card,
+[data-theme="dark"] .nexus-review-description,
+[data-theme="dark"] .nexus-detail-item,
+[data-theme="dark"] .nexus-action-record,
+[data-theme="dark"] .nexus-state-summary,
+[data-theme="dark"] .nexus-alert-summary,
+[data-theme="dark"] .nexus-large-summary,
+[data-theme="dark"] .nexus-large-feature,
+[data-theme="dark"] .nexus-advanced-status-bar,
+[data-theme="dark"] .nexus-update-list,
+[data-theme="dark"] .nexus-session-info,
+[data-theme="dark"] .nexus-state-checklist,
+[data-theme="dark"] .nexus-alert-message,
+[data-theme="dark"] .nexus-alert-maintenance-info,
+[data-theme="dark"] .nexus-responsive-detail,
+[data-theme="dark"] .nexus-responsive-info-item,
+[data-theme="dark"] .nexus-responsive-request-summary,
+[data-theme="dark"] .nexus-large-impact > div,
+[data-theme="dark"] .nexus-advisory-schedule > div,
+[data-theme="dark"] .nexus-note-item {
+  background: var(--nx-surface-2);
+  border-color: var(--nx-border-soft);
+}
+
+[data-bs-theme="dark"] .nexus-large-info-grid > div,
+[data-bs-theme="dark"] .nexus-workorder-item,
+[data-bs-theme="dark"] .nexus-detail-grid > div,
+[data-bs-theme="dark"] .nexus-large-review-box > div,
+[data-theme="dark"] .nexus-large-info-grid > div,
+[data-theme="dark"] .nexus-workorder-item,
+[data-theme="dark"] .nexus-detail-grid > div,
+[data-theme="dark"] .nexus-large-review-box > div {
+  background: var(--nx-surface);
+}
+
+[data-bs-theme="dark"] .nexus-large-callout,
+[data-bs-theme="dark"] .nexus-advanced-note-warning,
+[data-bs-theme="dark"] .nexus-responsive-warning-note,
+[data-theme="dark"] .nexus-large-callout,
+[data-theme="dark"] .nexus-advanced-note-warning,
+[data-theme="dark"] .nexus-responsive-warning-note {
+  background: var(--nx-warning-soft);
+  border-color: var(--nx-warning-border);
+}
+[data-bs-theme="dark"] .nexus-large-callout p,
+[data-bs-theme="dark"] .nexus-advanced-note-warning,
+[data-bs-theme="dark"] .nexus-responsive-warning-note,
+[data-theme="dark"] .nexus-large-callout p,
+[data-theme="dark"] .nexus-advanced-note-warning,
+[data-theme="dark"] .nexus-responsive-warning-note {
+  color: #e3b341;
+}
+
+[data-bs-theme="dark"] .nexus-advisory-banner,
+[data-bs-theme="dark"] .nexus-advanced-note,
+[data-bs-theme="dark"] .nexus-change-indicator,
+[data-bs-theme="dark"] .nexus-state-notice,
+[data-theme="dark"] .nexus-advisory-banner,
+[data-theme="dark"] .nexus-advanced-note,
+[data-theme="dark"] .nexus-change-indicator,
+[data-theme="dark"] .nexus-state-notice {
+  background: var(--nx-primary-soft);
+  border-color: var(--nx-primary-border);
+}
+[data-bs-theme="dark"] .nexus-advisory-banner p,
+[data-theme="dark"] .nexus-advisory-banner p {
+  color: var(--nx-text-2);
+}
+
+[data-bs-theme="dark"] .nexus-danger-summary,
+[data-bs-theme="dark"] .nexus-state-error,
+[data-bs-theme="dark"] .nexus-alert-error-box,
+[data-bs-theme="dark"] .nexus-access-details,
+[data-bs-theme="dark"] .nexus-action-record-danger,
+[data-theme="dark"] .nexus-danger-summary,
+[data-theme="dark"] .nexus-state-error,
+[data-theme="dark"] .nexus-alert-error-box,
+[data-theme="dark"] .nexus-access-details,
+[data-theme="dark"] .nexus-action-record-danger {
+  background: var(--nx-danger-soft);
+  border-color: var(--nx-danger-border);
+}
+[data-bs-theme="dark"] .nexus-session-timer,
+[data-theme="dark"] .nexus-session-timer {
+  background: var(--nx-warning-soft);
+  border-color: var(--nx-warning-border);
+}
+
+[data-bs-theme="dark"] .nexus-employee-row,
+[data-bs-theme="dark"] .nexus-action-option,
+[data-bs-theme="dark"] .nexus-action-date-options span,
+[data-theme="dark"] .nexus-employee-row,
+[data-theme="dark"] .nexus-action-option,
+[data-theme="dark"] .nexus-action-date-options span {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-employee-row:hover,
+[data-bs-theme="dark"] .nexus-action-option:hover,
+[data-theme="dark"] .nexus-employee-row:hover,
+[data-theme="dark"] .nexus-action-option:hover {
+  background: var(--nx-hover);
+}
+[data-bs-theme="dark"] .nexus-action-option:has(input:checked),
+[data-bs-theme="dark"] .nexus-action-date-options input:checked + span,
+[data-theme="dark"] .nexus-action-option:has(input:checked),
+[data-theme="dark"] .nexus-action-date-options input:checked + span {
+  background: var(--nx-primary-soft);
+  border-color: var(--nx-primary);
+  color: var(--nx-primary);
+}
+
+/* SweetAlert2 */
+[data-bs-theme="dark"] .swal2-popup,
+[data-theme="dark"] .swal2-popup {
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  border: 1px solid var(--nx-border);
+}
+[data-bs-theme="dark"] .swal2-title,
+[data-bs-theme="dark"] .swal2-html-container,
+[data-theme="dark"] .swal2-title,
+[data-theme="dark"] .swal2-html-container {
+  color: var(--nx-text);
+}
+
+/* offcanvas */
+[data-bs-theme="dark"] .nexus-offcanvas,
+[data-theme="dark"] .nexus-offcanvas {
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+[data-bs-theme="dark"] .nexus-offcanvas-footer,
+[data-bs-theme="dark"] .nexus-offcanvas-horizontal,
+[data-bs-theme="dark"] .nexus-offcanvas-guideline,
+[data-bs-theme="dark"] .nexus-offcanvas-input,
+[data-theme="dark"] .nexus-offcanvas-footer,
+[data-theme="dark"] .nexus-offcanvas-horizontal,
+[data-theme="dark"] .nexus-offcanvas-guideline,
+[data-theme="dark"] .nexus-offcanvas-input {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-offcanvas-input,
+[data-theme="dark"] .nexus-offcanvas-input {
+  background: var(--nx-bg);
+}
+[data-bs-theme="dark"] .nexus-offcanvas-item.active,
+[data-theme="dark"] .nexus-offcanvas-item.active {
+  border-color: var(--nx-primary-border);
+}
+[data-bs-theme="dark"] .offcanvas-backdrop,
+[data-theme="dark"] .offcanvas-backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================================
+   DROPDOWNS
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-dropdown .dropdown-menu,
+[data-bs-theme="dark"] .nexus-dropdown.btn-group > .dropdown-menu,
+[data-bs-theme="dark"] .nexus-dropdown-panel,
+[data-theme="dark"] .nexus-dropdown .dropdown-menu,
+[data-theme="dark"] .nexus-dropdown.btn-group > .dropdown-menu,
+[data-theme="dark"] .nexus-dropdown-panel {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .nexus-dropdown .dropdown-item,
+[data-bs-theme="dark"]
+  .nexus-dropdown.btn-group
+  > .dropdown-menu
+  .dropdown-item,
+[data-theme="dark"] .nexus-dropdown .dropdown-item,
+[data-theme="dark"] .nexus-dropdown.btn-group > .dropdown-menu .dropdown-item {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-dropdown .dropdown-item:hover,
+[data-bs-theme="dark"]
+  .nexus-dropdown.btn-group
+  > .dropdown-menu
+  .dropdown-item:hover,
+[data-theme="dark"] .nexus-dropdown .dropdown-item:hover,
+[data-theme="dark"]
+  .nexus-dropdown.btn-group
+  > .dropdown-menu
+  .dropdown-item:hover {
+  background: var(--nx-hover);
+  color: var(--nx-primary);
+}
+[data-bs-theme="dark"]
+  .nexus-dropdown
+  .dropdown-item.nexus-dropdown-danger:hover,
+[data-theme="dark"] .nexus-dropdown .dropdown-item.nexus-dropdown-danger:hover {
+  background: var(--nx-danger-soft);
+}
+[data-bs-theme="dark"] .nexus-dropdown .dropdown-divider,
+[data-theme="dark"] .nexus-dropdown .dropdown-divider {
+  border-top-color: var(--nx-border-soft);
+}
+
+/* =========================================================
+   TABS / PAGINATION / BREADCRUMB / ACCORDION / LIST
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-tab-title,
+[data-theme="dark"] .nexus-tab-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-tab-description,
+[data-theme="dark"] .nexus-tab-description {
+  color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .nexus-tabs .nav-link.active .nexus-tab-badge,
+[data-theme="dark"] .nexus-tabs .nav-link.active .nexus-tab-badge {
+  background: var(--nx-primary-soft);
+  color: var(--nx-primary);
+}
+[data-bs-theme="dark"] .nexus-tabs-pills .nav-link:hover:not(.active),
+[data-theme="dark"] .nexus-tabs-pills .nav-link:hover:not(.active) {
+  background: var(--nx-surface-3);
+}
+
+[data-bs-theme="dark"] .nexus-page-link,
+[data-theme="dark"] .nexus-page-link {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-page-link:hover,
+[data-theme="dark"] .nexus-page-link:hover {
+  background-color: var(--nx-hover);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-page-item.active .nexus-page-link,
+[data-theme="dark"] .nexus-page-item.active .nexus-page-link {
+  background-color: var(--nx-primary-solid);
+  border-color: var(--nx-primary-solid);
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-table-summary,
+[data-theme="dark"] .nexus-table-summary {
+  color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .nexus-table-summary strong,
+[data-theme="dark"] .nexus-table-summary strong {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-pagination .page-link,
+[data-theme="dark"] .nexus-pagination .page-link {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-pagination .page-item.active .page-link,
+[data-theme="dark"] .nexus-pagination .page-item.active .page-link {
+  background: var(--nx-primary-solid);
+  border-color: var(--nx-primary-solid);
+  color: #fff;
+}
+[data-bs-theme="dark"] .nexus-pagination .page-item.disabled .page-link,
+[data-theme="dark"] .nexus-pagination .page-item.disabled .page-link {
+  background: var(--nx-surface-2);
+  color: var(--nx-subtle);
+}
+
+[data-bs-theme="dark"] .nexus-breadcrumb .breadcrumb-item,
+[data-bs-theme="dark"] .nexus-breadcrumb .breadcrumb-item a,
+[data-theme="dark"] .nexus-breadcrumb .breadcrumb-item,
+[data-theme="dark"] .nexus-breadcrumb .breadcrumb-item a {
+  color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .nexus-breadcrumb .breadcrumb-item a:hover,
+[data-theme="dark"] .nexus-breadcrumb .breadcrumb-item a:hover {
+  color: var(--nx-primary);
+}
+[data-bs-theme="dark"] .nexus-breadcrumb .breadcrumb-item.active,
+[data-theme="dark"] .nexus-breadcrumb .breadcrumb-item.active {
+  color: var(--nx-text);
+}
+
+[data-bs-theme="dark"] .nexus-accordion,
+[data-bs-theme="dark"] .nexus-accordion-item,
+[data-bs-theme="dark"] .nexus-accordion-button,
+[data-bs-theme="dark"] .nexus-accordion-body,
+[data-theme="dark"] .nexus-accordion,
+[data-theme="dark"] .nexus-accordion-item,
+[data-theme="dark"] .nexus-accordion-button,
+[data-theme="dark"] .nexus-accordion-body {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-accordion-button:hover,
+[data-bs-theme="dark"] .nexus-accordion-button:not(.collapsed),
+[data-theme="dark"] .nexus-accordion-button:hover,
+[data-theme="dark"] .nexus-accordion-button:not(.collapsed) {
+  background: var(--nx-surface-2);
+}
+[data-bs-theme="dark"] .nexus-accordion-body,
+[data-theme="dark"] .nexus-accordion-body {
+  color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .nexus-accordion-button::after,
+[data-theme="dark"] .nexus-accordion-button::after {
+  border-color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .nexus-accordion-leading-icon,
+[data-theme="dark"] .nexus-accordion-leading-icon {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-muted);
+}
+
+[data-bs-theme="dark"] .nexus-list,
+[data-bs-theme="dark"] .nexus-list-item,
+[data-theme="dark"] .nexus-list,
+[data-theme="dark"] .nexus-list-item {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-list-title,
+[data-theme="dark"] .nexus-list-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-list-description,
+[data-theme="dark"] .nexus-list-description {
+  color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .nexus-list-interactive .nexus-list-item:hover,
+[data-theme="dark"] .nexus-list-interactive .nexus-list-item:hover {
+  background: var(--nx-hover);
+}
+
+/* =========================================================
+   TOAST / TOOLTIP / PROGRESS / SKELETON
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-toast,
+[data-theme="dark"] .nexus-toast {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+[data-bs-theme="dark"] .nexus-toast-header,
+[data-theme="dark"] .nexus-toast-header {
+  border-bottom-color: var(--nx-border-soft);
+}
+
+[data-bs-theme="dark"] .nexus-progress,
+[data-theme="dark"] .nexus-progress {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+}
+
+[data-bs-theme="dark"] .nexus-skeleton,
+[data-bs-theme="dark"] .nexus-card-skeleton-line,
+[data-theme="dark"] .nexus-skeleton,
+[data-theme="dark"] .nexus-card-skeleton-line {
+  background: linear-gradient(90deg, #21262d 25%, #2d333b 50%, #21262d 75%);
+  background-size: 200% 100%;
+}
+[data-bs-theme="dark"] .nexus-loading-overlay,
+[data-theme="dark"] .nexus-loading-overlay {
+  background: rgba(13, 17, 23, 0.8);
+}
+/* =========================================================
+   ACCOUNT PAGE (nexus-account-*)
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-profile,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-section {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  box-shadow: none;
+  color: var(--nx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-section-header,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-section-body {
+  background: transparent;
+  border-color: var(--nx-border);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-section-footer {
+  background: var(--nx-surface-2);
+  border-color: var(--nx-border);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-divider {
+  background: var(--nx-border);
+  border-color: var(--nx-border);
+}
+
+/* headings / primary text */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-title,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-identity h2,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section-header
+  h2,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-meta-item
+  strong,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-info-row
+  > strong,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-info-label,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-danger-row strong,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-preference-content
+  strong {
+  color: var(--nx-text);
+}
+
+/* secondary text */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-breadcrumb,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-breadcrumb span,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-subtitle,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section-header
+  p,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-username,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-meta-item span,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-info-description,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-danger-row span,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-preference-content
+  span {
+  color: var(--nx-muted);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-meta-item > i {
+  color: var(--nx-muted);
+}
+
+/* avatar */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-avatar {
+  box-shadow:
+    0 0 0 4px var(--nx-surface),
+    0 0 0 5px var(--nx-border);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-avatar-edit {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text-2);
+}
+
+/* role badge */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-role {
+  background: var(--nx-primary-soft);
+  border-color: var(--nx-primary-border);
+  color: var(--nx-primary);
+}
+
+/* rows */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-account-info-row,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-preference-row,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-danger-row {
+  border-color: var(--nx-border);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-preference-icon {
+  background: var(--nx-surface-3);
+  border-color: var(--nx-border);
+  color: var(--nx-text-2);
+}
+
+/* inputs inside account sections */
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .form-control,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .form-select {
+  background-color: var(--nx-bg);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .form-control:disabled,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .form-select:disabled {
+  background-color: var(--nx-surface-2);
+  color: var(--nx-subtle);
+  -webkit-text-fill-color: var(--nx-subtle); /* Safari/Chrome disabled text */
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%238b949e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+
+/* options in the native select list */
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .form-select
+  option {
+  background: var(--nx-surface);
+  color: var(--nx-text);
+}
+
+/* password eye: sits INSIDE the input, so no filled box */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-password-toggle {
+  background: transparent;
+  border-color: transparent;
+  color: var(--nx-muted);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .nexus-password-toggle:hover {
+  color: var(--nx-text);
+}
+
+/* "Saving..." overlay on each section */
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .nexus-account-section
+  .loading-overlay {
+  background: rgba(13, 17, 23, 0.75);
+  color: var(--nx-text);
+}
+
+/* =========================================================
+   NOTIFICATIONS / HELP / SETTINGS / FAVOURITES / CALENDAR
+   ========================================================= */
+
+[data-bs-theme="dark"] .notifications-summary,
+[data-bs-theme="dark"] .notification-item,
+[data-bs-theme="dark"] .notification-info-card,
+[data-bs-theme="dark"] .notification-settings-header,
+[data-theme="dark"] .notifications-summary,
+[data-theme="dark"] .notification-item,
+[data-theme="dark"] .notification-info-card,
+[data-theme="dark"] .notification-settings-header {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .notification-item,
+[data-theme="dark"] .notification-item {
+  border-top-color: var(--nx-border-soft);
+}
+[data-bs-theme="dark"] .notification-item:hover,
+[data-theme="dark"] .notification-item:hover {
+  background: var(--nx-hover);
+}
+[data-bs-theme="dark"] .notification-item.unread,
+[data-theme="dark"] .notification-item.unread {
+  background: rgba(56, 139, 253, 0.08);
+}
+[data-bs-theme="dark"] .notification-title,
+[data-bs-theme="dark"] .notification-summary-value,
+[data-bs-theme="dark"] .notification-setting-title,
+[data-theme="dark"] .notification-title,
+[data-theme="dark"] .notification-summary-value,
+[data-theme="dark"] .notification-setting-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .notification-message,
+[data-bs-theme="dark"] .notification-summary-label,
+[data-theme="dark"] .notification-message,
+[data-theme="dark"] .notification-summary-label {
+  color: var(--nx-muted);
+}
+[data-bs-theme="dark"] .notifications-toolbar,
+[data-bs-theme="dark"] .notification-group,
+[data-theme="dark"] .notifications-toolbar,
+[data-theme="dark"] .notification-group {
+  border-color: var(--nx-border);
+}
+
+[data-bs-theme="dark"] .settings-panel,
+[data-bs-theme="dark"] .settings-row,
+[data-theme="dark"] .settings-panel,
+[data-theme="dark"] .settings-row {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .settings-row-danger,
+[data-theme="dark"] .settings-row-danger {
+  background: var(--nx-danger-soft);
+}
+[data-bs-theme="dark"] .settings-nav-item:hover,
+[data-theme="dark"] .settings-nav-item:hover {
+  background: var(--nx-hover);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .settings-nav-item.active,
+[data-theme="dark"] .settings-nav-item.active {
+  background: var(--nx-primary-soft);
+  color: var(--nx-primary);
+}
+[data-bs-theme="dark"] .settings-page-title,
+[data-bs-theme="dark"] .settings-section-title,
+[data-bs-theme="dark"] .settings-row-title,
+[data-theme="dark"] .settings-page-title,
+[data-theme="dark"] .settings-section-title,
+[data-theme="dark"] .settings-row-title {
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .settings-page-description,
+[data-bs-theme="dark"] .settings-section-description,
+[data-bs-theme="dark"] .settings-row-description,
+[data-theme="dark"] .settings-page-description,
+[data-theme="dark"] .settings-section-description,
+[data-theme="dark"] .settings-row-description {
+  color: var(--nx-muted);
+}
+
+[data-bs-theme="dark"] .nexus-fav-summary-card,
+[data-bs-theme="dark"] .nexus-fav-toolbar-panel,
+[data-bs-theme="dark"] .nexus-fav-card,
+[data-bs-theme="dark"] .nexus-fav-empty,
+[data-theme="dark"] .nexus-fav-summary-card,
+[data-theme="dark"] .nexus-fav-toolbar-panel,
+[data-theme="dark"] .nexus-fav-card,
+[data-theme="dark"] .nexus-fav-empty {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+}
+[data-bs-theme="dark"] .nexus-fav-card-footer,
+[data-bs-theme="dark"] .nexus-fav-tip,
+[data-theme="dark"] .nexus-fav-card-footer,
+[data-theme="dark"] .nexus-fav-tip {
+  background: var(--nx-surface-2);
+  border-color: var(--nx-border-soft);
+}
+
+[data-bs-theme="dark"] .nexus-help-hero,
+[data-bs-theme="dark"] .nexus-help-section,
+[data-bs-theme="dark"] .nexus-help-support-card,
+[data-bs-theme="dark"] .nexus-help-side-section,
+[data-bs-theme="dark"] .nexus-help-accordion .accordion-button,
+[data-theme="dark"] .nexus-help-hero,
+[data-theme="dark"] .nexus-help-section,
+[data-theme="dark"] .nexus-help-support-card,
+[data-theme="dark"] .nexus-help-side-section,
+[data-theme="dark"] .nexus-help-accordion .accordion-button {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+[data-bs-theme="dark"] .nexus-help-search input,
+[data-theme="dark"] .nexus-help-search input {
+  background: var(--nx-bg);
+  border-color: var(--nx-border);
+  color: var(--nx-text);
+}
+
+/* calendar already has dark rules; this just makes sure today text stays white */
+[data-bs-theme="dark"] .nexus-calendar-day-today,
+[data-theme="dark"] .nexus-calendar-day-today {
+  color: #fff;
+}
+
+/* =========================================================
+   CODE BLOCKS
+   ========================================================= */
+
+[data-bs-theme="dark"] .nexus-code-block,
+[data-theme="dark"] .nexus-code-block,
+[data-bs-theme="dark"] .nexus-card-code,
+[data-theme="dark"] .nexus-card-code {
+  background: var(--nx-surface);
+  border-color: var(--nx-border);
+  color: var(--nx-text-2);
+}
+
+/* =========================================================
+   FALLBACK for generic white panels / text left hardcoded
+   ========================================================= */
+
+[data-bs-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-white {
+  background-color: var(--nx-surface) !important;
+}
+[data-bs-theme="dark"] .text-dark,
+[data-theme="dark"] .text-dark {
+  color: var(--nx-text) !important;
+}
+[data-bs-theme="dark"] .text-muted,
+[data-theme="dark"] .text-muted {
+  color: var(--nx-muted) !important;
+}
+[data-bs-theme="dark"] hr,
+[data-theme="dark"] hr {
+  border-color: var(--nx-border);
+  opacity: 1;
+}
+[data-bs-theme="dark"] code,
+[data-theme="dark"] code {
+  color: #ff7b72;
+}
+/* =========================================================
+   APEXCHARTS TEXT: follow the theme regardless of chart options
+   ========================================================= */
+
+:root {
+  --nx-chart-text: #212529;
+}
+
+[data-bs-theme="dark"] {
+  --nx-chart-text: #f8f9fa;
+}
+
+.apexcharts-legend-text {
+  color: var(--nx-chart-text) !important;
+}
+
+.apexcharts-xaxis-label,
+.apexcharts-yaxis-label,
+.apexcharts-xaxis-title-text,
+.apexcharts-yaxis-title-text,
+.apexcharts-title-text,
+.apexcharts-subtitle-text {
+  fill: var(--nx-chart-text) !important;
+}
+/* =========================================================
+   DASHBOARD DARK THEME OVERRIDES
+   Compatible with NEXUS dark theme
+   Supports:
+   html[data-bs-theme="dark"]
+   html[data-theme="dark"]
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) {
+  /* Dashboard shell */
+  --dx-bg: var(--nx-bg, #0d1117);
+  --dx-surface: var(--nx-surface, #040507);
+  --dx-surface-2: var(--nx-surface-2, #1c2128);
+  --dx-surface-3: var(--nx-surface-3, #21262d);
+  --dx-border: var(--nx-border, #30363d);
+  --dx-border-soft: var(--nx-border-soft, #262c34);
+
+  /* Text */
+  --dx-text: var(--nx-text, #e6edf3);
+  --dx-text-secondary: var(--nx-text-2, #c9d1d9);
+  --dx-muted: var(--nx-muted, #8b949e);
+
+  /* Primary */
+  --dx-primary: var(--nx-primary, #58a6ff);
+  --dx-primary-soft: var(--nx-primary-soft, rgba(56, 139, 253, 0.15));
+}
+
+/* =========================================================
+   DASHBOARD SHELL
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-dash {
+  background: var(--dx-bg);
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-header {
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-icon {
+  background: var(--nx-primary-solid, #1f6feb);
+  color: #fff;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-title {
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-sub {
+  color: var(--dx-muted);
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-card {
+  background: var(--dx-surface);
+  color: var(--dx-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-card-title {
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-chip {
+  background: var(--dx-surface-2);
+  border-color: var(--dx-border);
+  color: var(--dx-text-secondary);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-chip:hover {
+  background: var(--dx-surface-3);
+  border-color: var(--nx-border-strong, #484f58);
+}
+
+/* =========================================================
+   KPI CARDS
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi {
+  background: var(--dx-surface);
+  border-color: var(--dx-border);
+  border-left-color: var(--c);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi:hover {
+  background: var(--dx-surface-2);
+  border-color: var(--nx-border-strong, #484f58);
+  border-left-color: var(--c);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi:focus-visible {
+  outline-color: var(--dx-primary);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi.active {
+  background: var(--c-soft);
+  border-color: var(--c);
+  border-left-color: var(--c);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi-label {
+  color: var(--nx-text-2);
+  font-weight: 600;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi-value {
+  color: var(--c);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi-pill {
+  background: var(--c-soft);
+  color: var(--dx-text-secondary);
+}
+
+/* =========================================================
+   CHARTS
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-chart-wrap {
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .dx-empty {
+  color: var(--dx-muted);
+}
+
+/* Chart.js canvas text/grid colors must also be configured
+   in the chart options or dataset options. */
+
+/* ApexCharts */
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-canvas,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-svg {
+  background: transparent !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-legend-text,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-xaxis-label,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-yaxis-label,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-title-text,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-subtitle-text {
+  color: var(--dx-text-secondary) !important;
+  fill: var(--dx-text-secondary) !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-gridline {
+  stroke: var(--dx-border-soft) !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-xaxis line,
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-yaxis line {
+  stroke: var(--dx-border) !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-tooltip {
+  background: var(--dx-surface) !important;
+  border-color: var(--dx-border) !important;
+  color: var(--dx-text) !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .apexcharts-tooltip-title {
+  background: var(--dx-surface-2) !important;
+  border-bottom-color: var(--dx-border) !important;
+  color: var(--dx-text) !important;
+}
+
+/* =========================================================
+   SIGNED STATUS PILLS
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .signed-pill.border-success {
+  background: var(--nx-success-soft, rgba(46, 160, 67, 0.15));
+  border-color: var(--nx-success-border, rgba(63, 185, 80, 0.4)) !important;
+  color: var(--nx-success, #3fb950) !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .signed-pill.border-secondary {
+  background: var(--dx-surface-3);
+  border-color: var(--dx-border) !important;
+  color: var(--dx-muted) !important;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .table-scroll-wrapper {
+  color: var(--dx-text);
+  background: var(--dx-surface);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .table-scroll-wrapper table {
+  color: var(--dx-text);
+  border-color: var(--dx-border-soft);
+  --bs-table-color: var(--dx-text);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--dx-border-soft);
+  --bs-table-hover-bg: var(--dx-surface-2);
+  --bs-table-hover-color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  table
+  thead
+  th {
+  background-color: var(--dx-surface-2);
+  color: var(--dx-text-secondary);
+  box-shadow:
+    inset 0 1px 0 var(--dx-border),
+    inset 0 -1px 0 var(--dx-border);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  table
+  tbody
+  td {
+  background-color: transparent;
+  color: var(--dx-text-secondary);
+  border-color: var(--dx-border-soft);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  table
+  tbody
+  tr:hover:not(.qcp-row-highlight) {
+  background-color: var(--dx-surface-2);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  table
+  tbody
+  tr:hover:not(.qcp-row-highlight)
+  > td {
+  background-color: var(--dx-surface-2);
+  color: var(--dx-text);
+}
+
+/* =========================================================
+   HIGHLIGHTED ROW
+   Keep the original blue highlight
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .qcp-row-highlight,
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .qcp-row-highlight
+  > td {
+  background-color: #1676a5 !important;
+  color: #fff !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .qcp-row-highlight
+  .signed-pill {
+  background: transparent;
+  color: #fff;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .qcp-row-highlight
+  .signed-pill.border-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: #fff !important;
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"])
+  .table-scroll-wrapper
+  .qcp-row-highlight
+  .signed-pill.border-success {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   SWEETALERT2 DASHBOARD CONTENT
+   ========================================================= */
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .swal2-html-container {
+  color: var(--dx-text);
+}
+
+:is([data-bs-theme="dark"], [data-theme="dark"]) .swal2-popup {
+  background: var(--dx-surface);
+  color: var(--dx-text);
+  border-color: var(--dx-border);
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-bs-theme="dark"], [data-theme="dark"]) .dx-kpi {
+    transition: none;
+  }
+}

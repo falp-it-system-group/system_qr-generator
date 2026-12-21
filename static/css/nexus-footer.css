@@ -1,0 +1,130 @@
+/* =========================================================
+   NEXUS FOOTER
+   Slim single line. Contrast of the topbar (light surface),
+   uses card tokens so the dark theme flips automatically.
+   ========================================================= */
+
+.nexus-footer {
+  width: 100%;
+  background: var(--nexus-card-bg, #ffffff);
+  border-top: 1px solid var(--nexus-card-border, #d0d7de);
+  color: var(--nexus-card-muted, #656d76);
+  font-family: var(--font-family, "Mona Sans", sans-serif);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.nexus-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 52px;
+  padding: 14px 24px;
+}
+
+/* ---------------------------------------------------------
+   START
+   --------------------------------------------------------- */
+
+.nexus-footer-start {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.nexus-footer-name {
+  color: var(--nexus-blue-800, #1565c0);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.nexus-footer-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--nexus-card-border, #d0d7de);
+}
+
+.nexus-footer-credit strong {
+  color: var(--nexus-card-text, #1f2328);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   END
+   --------------------------------------------------------- */
+
+.nexus-footer-end {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   PILL (shared by version + IP)
+   --------------------------------------------------------- */
+
+.nexus-footer-version,
+.nexus-footer-ip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 1px 10px;
+  border: 1px solid #b6e3ff;
+  border-radius: 999px;
+  background: var(--nexus-card-primary-soft, #ddf4ff);
+  color: var(--nexus-card-primary, #0969da);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nexus-footer-ip i {
+  color: var(--nexus-card-primary, #0969da);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.nexus-footer-ip strong {
+  color: var(--nexus-card-primary, #0969da);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   DARK THEME
+   --------------------------------------------------------- */
+
+[data-bs-theme="dark"] .nexus-footer-name,
+[data-theme="dark"] .nexus-footer-name {
+  color: var(--nexus-card-primary, #58a6ff);
+}
+
+[data-bs-theme="dark"] .nexus-footer-version,
+[data-bs-theme="dark"] .nexus-footer-ip,
+[data-theme="dark"] .nexus-footer-version,
+[data-theme="dark"] .nexus-footer-ip {
+  border-color: rgba(56, 139, 253, 0.4);
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .nexus-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px;
+  }
+
+  .nexus-footer-sep {
+    display: none;
+  }
+
+  .nexus-footer-credit {
+    flex-basis: 100%;
+  }
+}

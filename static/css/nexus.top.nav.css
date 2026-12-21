@@ -1,0 +1,1895 @@
+/* =========================================================
+   FALP NEXUS TOPBAR
+   ========================================================= */
+
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  --nexus-topbar-height: 64px;
+
+  --nexus-topbar-bg: var(--nexus-blue-800);
+
+  --nexus-topbar-border: #d0d7de;
+
+  --nexus-topbar-text: var(--nexus-surface);
+
+  --nexus-topbar-text-old: #1f2328;
+
+  --nexus-topbar-text-secondary: var(--nexus-surface);
+
+  --nexus-topbar-text-secondary-old: #57606a;
+
+  --nexus-topbar-text-muted: var(--nexus-surface-muted);
+
+  --nexus-topbar-text-muted-old: #6e7781;
+
+  --nexus-topbar-hover: #f6f8fa;
+
+  --nexus-topbar-hover-text: var(--nexus-blue-800);
+
+  --nexus-topbar-active: #f1f6ff;
+
+  --nexus-topbar-active-text: var(--nexus-blue-800);
+
+  --nexus-topbar-primary: #0969da;
+
+  --nexus-topbar-radius: 8px;
+
+  --nexus-topbar-dropdown-radius: 10px;
+
+  --nexus-topbar-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);
+
+  --nexus-topbar-font:
+    "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --nexus-topbar-surface: #ffffff;
+  --nexus-topbar-surface-alt: #f8f9fa;
+}
+
+/* =========================================================
+   DARK THEME
+   ========================================================= */
+
+[data-bs-theme="dark"] {
+  --nexus-topbar-bg: #161b22;
+  --nexus-topbar-surface: #161b22;
+  --nexus-topbar-surface-alt: #0d1117;
+  --nexus-topbar-border: #30363d;
+
+  --nexus-topbar-text: #e6edf3;
+  --nexus-topbar-text-old: #e6edf3;
+
+  --nexus-topbar-text-secondary: #9da7b3;
+  --nexus-topbar-text-secondary-old: #9da7b3;
+
+  --nexus-topbar-text-muted: #7d8590;
+  --nexus-topbar-text-muted-old: #7d8590;
+
+  --nexus-topbar-hover: #21262d;
+  --nexus-topbar-active: #1f3350;
+  --nexus-topbar-active-text: #58a6ff;
+
+  --nexus-topbar-primary: #58a6ff;
+  --nexus-topbar-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Dropdown items */
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item {
+  color: var(--nexus-topbar-text);
+}
+
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item i {
+  color: var(--nexus-topbar-text-secondary);
+}
+
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item:hover,
+[data-bs-theme="dark"] .nexus-user-dropdown .dropdown-item:hover {
+  background: var(--nexus-topbar-hover);
+  color: var(--nexus-topbar-text);
+}
+
+/* Active dropdown items */
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item.active {
+  background: var(--nexus-topbar-active);
+  color: var(--nexus-topbar-primary);
+}
+
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item.active i {
+  color: var(--nexus-topbar-primary);
+}
+
+/* Components dropdown category icon */
+[data-bs-theme="dark"] .component-category-icon {
+  background: #21262d;
+  color: var(--nexus-topbar-text-secondary);
+}
+
+[data-bs-theme="dark"] .component-category-btn.active .component-category-icon {
+  background: var(--nexus-topbar-active);
+  color: var(--nexus-topbar-primary);
+}
+
+/* Components submenu */
+[data-bs-theme="dark"] .component-subcategory-item {
+  color: var(--nexus-topbar-text-secondary);
+}
+
+[data-bs-theme="dark"] .component-subcategory-item:hover {
+  background: var(--nexus-topbar-hover);
+  color: var(--nexus-topbar-text);
+}
+
+[data-bs-theme="dark"] .component-subcategory-item.active {
+  color: var(--nexus-topbar-active-text);
+}
+
+[data-bs-theme="dark"] .component-subcategory-item.active > i {
+  color: var(--nexus-topbar-active-text);
+}
+
+/* User dropdown */
+[data-bs-theme="dark"] .nexus-user-dropdown {
+  background: var(--nexus-topbar-surface);
+  border-color: var(--nexus-topbar-border);
+}
+
+[data-bs-theme="dark"] .nexus-user-dropdown .dropdown-item {
+  color: var(--nexus-topbar-text);
+}
+
+/* Dropdown separators */
+[data-bs-theme="dark"] .nexus-user-dropdown .dropdown-divider {
+  border-color: var(--nexus-topbar-border);
+}
+
+/* Mobile account card */
+[data-bs-theme="dark"] .mobile-account-card {
+  background: var(--nexus-topbar-surface-alt);
+  border-color: var(--nexus-topbar-border);
+}
+
+/* Mobile navigation */
+[data-bs-theme="dark"] .mobile-nav-item,
+[data-bs-theme="dark"] .mobile-nav-child {
+  color: var(--nexus-topbar-text-secondary);
+}
+
+[data-bs-theme="dark"] .mobile-nav-item:hover,
+[data-bs-theme="dark"] .mobile-nav-child:hover {
+  background: var(--nexus-topbar-hover);
+  color: var(--nexus-topbar-text);
+}
+
+[data-bs-theme="dark"] .mobile-nav-item.active,
+[data-bs-theme="dark"] .mobile-nav-child.active {
+  color: var(--nexus-topbar-active-text);
+}
+
+/* Mobile category separators */
+[data-bs-theme="dark"] .mobile-nav-subgroup {
+  border-color: var(--nexus-topbar-border);
+}
+
+/* Focus visibility */
+[data-bs-theme="dark"] .top-nav-item:focus-visible,
+[data-bs-theme="dark"] .topbar-action:focus-visible,
+[data-bs-theme="dark"] .topbar-user-toggle:focus-visible,
+[data-bs-theme="dark"] .dropdown-item:focus-visible,
+[data-bs-theme="dark"] .mobile-nav-item:focus-visible {
+  outline: 2px solid var(--nexus-topbar-primary);
+  outline-offset: 2px;
+}
+
+/* Explicit dropdown surfaces */
+.nexus-top-dropdown,
+.nexus-user-dropdown,
+.nexus-components-dropdown {
+  background: var(--nexus-topbar-surface);
+  border-color: var(--nexus-topbar-border);
+  box-shadow: var(--nexus-topbar-shadow);
+}
+
+/* Consistent dark-mode navigation */
+[data-bs-theme="dark"] .top-nav-item:hover:not(.active) {
+  background: var(--nexus-topbar-hover);
+  color: var(--nexus-topbar-text);
+}
+
+[data-bs-theme="dark"] .top-nav-item.active,
+[data-bs-theme="dark"] .top-nav-item.active:hover {
+  background: var(--nexus-topbar-active);
+  color: var(--nexus-topbar-active-text);
+}
+
+/* Dark-mode dropdown items */
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item,
+[data-bs-theme="dark"] .nexus-user-dropdown .dropdown-item {
+  color: var(--nexus-topbar-text);
+}
+
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item:hover,
+[data-bs-theme="dark"] .nexus-user-dropdown .dropdown-item:hover {
+  background: var(--nexus-topbar-hover);
+  color: var(--nexus-topbar-text);
+}
+
+/* Dark-mode dropdown icons */
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item i {
+  color: var(--nexus-topbar-text-secondary);
+}
+
+/* Shared keyboard focus indicators */
+.top-nav-item:focus-visible,
+.topbar-action:focus-visible,
+.topbar-user-toggle:focus-visible,
+.topbar-mobile-toggle:focus-visible,
+.dropdown-item:focus-visible,
+.mobile-nav-item:focus-visible,
+.mobile-nav-child:focus-visible,
+.component-category-btn:focus-visible,
+.component-subcategory-item:focus-visible {
+  outline: 2px solid var(--nexus-topbar-primary);
+  outline-offset: 2px;
+}
+
+/* Mobile viewport fix */
+@media (max-width: 991.98px) {
+  .topbar-mobile-panel {
+    height: calc(100vh - var(--nexus-topbar-height));
+    height: calc(100dvh - var(--nexus-topbar-height));
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .top-nav-item,
+  .nav-chevron,
+  .topbar-action,
+  .topbar-mobile-panel,
+  .topbar-mobile-overlay,
+  .component-subcategory,
+  .component-category-btn,
+  .component-category-arrow,
+  .component-subcategory-item,
+  .component-subcategory-item > i:last-child {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.app-topbar {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 1030;
+
+  width: 100%;
+
+  height: var(--nexus-topbar-height);
+
+  background: var(--nexus-topbar-bg);
+
+  border-bottom: 1px solid var(--nexus-topbar-border);
+
+  font-family: var(--nexus-topbar-font);
+}
+
+/* =========================================================
+   TOPBAR INNER
+   ========================================================= */
+
+.topbar-inner {
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  gap: 18px;
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.topbar-brand {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 178px;
+
+  text-decoration: none;
+
+  color: var(--nexus-topbar-text);
+}
+
+.topbar-brand:hover {
+  color: var(--nexus-topbar-text);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--nexus-topbar-text);
+  overflow: hidden;
+}
+
+.brand-mark img {
+  width: 56px;
+  height: 56px;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.brand-text {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 14px;
+
+  font-weight: 650;
+
+  letter-spacing: -0.01em;
+
+  white-space: nowrap;
+}
+
+.brand-version {
+  margin-top: 3px;
+
+  font-size: 10px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   MAIN NAVIGATION
+   ========================================================= */
+
+.topbar-nav {
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 2px;
+
+  overflow: visible;
+}
+
+/* =========================================================
+   NAV ITEM
+   ========================================================= */
+
+.top-nav-item {
+  position: relative;
+
+  height: 36px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 10px;
+
+  border: 0;
+
+  border-radius: var(--nexus-topbar-radius);
+
+  background: transparent;
+
+  color: var(--nexus-topbar-text-secondary);
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  line-height: 1;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.top-nav-item i {
+  font-size: 14px;
+}
+
+.top-nav-item:hover {
+  background: var(--nexus-topbar-hover);
+
+  color: var(--nexus-topbar-hover-text);
+}
+
+.top-nav-item.active {
+  background: var(--nexus-topbar-active);
+
+  color: var(--nexus-topbar-active-text);
+
+  font-weight: 600;
+}
+
+/* Parent active state */
+
+.top-nav-item.top-nav-toggle.active {
+  color: var(--nexus-topbar-active-text);
+}
+
+/* Dark theme */
+[data-bs-theme="dark"] .top-nav-item:hover:not(.active) {
+  background: #21262d;
+  color: #e6edf3;
+}
+
+[data-bs-theme="dark"] .top-nav-item.active,
+[data-bs-theme="dark"] .top-nav-item.active:hover {
+  background: #1f3350;
+  color: #58a6ff;
+}
+
+/* =========================================================
+   NAV CHEVRON
+   ========================================================= */
+
+.nav-chevron {
+  margin-left: 1px;
+
+  font-size: 9px !important;
+
+  transition: transform 0.15s ease;
+}
+
+.top-nav-dropdown.show .nav-chevron,
+.top-nav-toggle[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   TOP NAV DROPDOWN WRAPPER
+   ========================================================= */
+
+.top-nav-dropdown {
+  position: relative;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+}
+
+/* =========================================================
+   STANDARD DROPDOWN
+   ========================================================= */
+
+.nexus-top-dropdown {
+  min-width: 220px;
+
+  margin-top: 8px !important;
+
+  padding: 7px;
+
+  border: 1px solid var(--nexus-topbar-border);
+
+  border-radius: var(--nexus-topbar-dropdown-radius);
+
+  background: var(--nexus-topbar-surface);
+
+  box-shadow: var(--nexus-topbar-shadow);
+}
+
+/* =========================================================
+   DROPDOWN SECTION TITLE
+   ========================================================= */
+
+.dropdown-section-title {
+  padding: 7px 10px 6px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 10px;
+
+  font-weight: 650;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   DROPDOWN ITEM
+   ========================================================= */
+
+.nexus-top-dropdown .dropdown-item {
+  min-height: 34px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 7px 10px;
+
+  border-radius: 6px;
+
+  color: var(--nexus-topbar-text-old);
+
+  font-size: 12px;
+
+  font-weight: 450;
+}
+
+.nexus-top-dropdown .dropdown-item i {
+  width: 16px;
+
+  color: var(--nexus-topbar-text-secondary-old);
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+.nexus-top-dropdown .dropdown-item:hover {
+  background: var(--nexus-topbar-hover);
+
+  color: var(--nexus-topbar-hover-text);
+}
+
+.nexus-top-dropdown .dropdown-item:hover i {
+  background: var(--nexus-topbar-hover);
+
+  color: var(--nexus-topbar-hover-text);
+}
+
+.nexus-top-dropdown .dropdown-item.active {
+  background: var(--nexus-topbar-active);
+
+  color: var(--nexus-topbar-active-text);
+
+  font-weight: 600;
+}
+
+.nexus-top-dropdown .dropdown-item.active i {
+  color: var(--nexus-topbar-active-text);
+}
+
+/* =========================================
+   CUSTOM IMAGE ICONS — DROPDOWN
+   ========================================= */
+
+/* Dropdown image icon */
+.nexus-top-dropdown .dropdown-item .nav-icon {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px;
+
+  display: inline-block;
+  vertical-align: middle;
+
+  background-image: var(--icon);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  filter: none;
+  transition: none;
+}
+
+/* Turn the icon blue on hover */
+.nexus-top-dropdown .dropdown-item:hover .nav-icon {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(96%) saturate(1900%)
+    hue-rotate(199deg) brightness(95%) contrast(105%);
+}
+
+/* Keep the icon blue for the active item */
+.nexus-top-dropdown .dropdown-item.active .nav-icon {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(96%) saturate(1900%)
+    hue-rotate(199deg) brightness(95%) contrast(105%);
+}
+
+/* Dark theme: keep icons visible */
+[data-bs-theme="dark"] .nexus-top-dropdown .dropdown-item .nav-icon {
+  opacity: 1;
+}
+
+/* Prevent unwanted icon movement */
+.nexus-top-dropdown .dropdown-item .nav-icon {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transform: none !important;
+}
+/* =========================================================
+   COMPONENTS DROPDOWN
+   ========================================================= */
+
+.nexus-components-dropdown {
+  width: min(760px, calc(100vw - 40px));
+
+  margin-top: 8px !important;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--nexus-topbar-border);
+
+  border-radius: var(--nexus-topbar-dropdown-radius);
+
+  background: var(--nexus-topbar-surface);
+
+  box-shadow: var(--nexus-topbar-shadow);
+}
+
+/* =========================================================
+   COMPONENTS MENU
+   ========================================================= */
+
+.components-menu {
+  display: grid;
+
+  grid-template-columns: 220px minmax(0, 1fr);
+
+  min-height: 390px;
+}
+
+/* =========================================================
+   CATEGORY NAVIGATION
+   ========================================================= */
+
+.components-category-nav {
+  padding: 14px;
+
+  background: var(--nexus-topbar-surface-alt);
+
+  border-right: 1px solid var(--nexus-topbar-border);
+}
+
+/* =========================================================
+   CATEGORY LABEL
+   ========================================================= */
+
+.components-menu-label {
+  padding: 5px 9px 10px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 9px;
+
+  font-weight: 650;
+
+  letter-spacing: 0.07em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   CATEGORY BUTTON
+   ========================================================= */
+
+.component-category-btn {
+  width: 100%;
+
+  min-height: 52px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 3px;
+
+  padding: 8px 9px;
+
+  border: 0;
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: var(--nexus-topbar-text-secondary);
+
+  font-family: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.component-category-btn:hover {
+  background: var(--nexus-topbar-surface);
+
+  color: var(--nexus-topbar-text);
+}
+
+.component-category-btn.active {
+  background: var(--nexus-topbar-surface);
+
+  color: var(--nexus-topbar-active-text);
+
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.05);
+}
+
+/* =========================================================
+   CATEGORY ICON
+   ========================================================= */
+
+.component-category-icon {
+  width: 30px;
+
+  height: 30px;
+
+  flex: 0 0 30px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 7px;
+
+  background: #eef1f4;
+
+  color: var(--nexus-topbar-text-secondary);
+
+  font-size: 13px;
+}
+
+.component-category-btn.active .component-category-icon {
+  background: var(--nexus-topbar-active);
+
+  color: var(--nexus-topbar-primary);
+}
+
+/* =========================================================
+   CATEGORY CONTENT
+   ========================================================= */
+
+.component-category-content {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.component-category-name {
+  font-size: 11px;
+
+  font-weight: 600;
+
+  line-height: 1.2;
+}
+
+.component-category-description {
+  margin-top: 3px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 9px;
+
+  line-height: 1.25;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   CATEGORY ARROW
+   ========================================================= */
+
+.component-category-arrow {
+  flex: 0 0 auto;
+
+  color: #b6bdc5;
+
+  font-size: 9px;
+
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.component-category-btn:hover .component-category-arrow {
+  color: var(--nexus-topbar-text-secondary);
+}
+
+.component-category-btn.active .component-category-arrow {
+  color: var(--nexus-topbar-primary);
+
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   SUBCATEGORY PANEL
+   ========================================================= */
+
+.components-subcategory-panel {
+  min-width: 0;
+
+  padding: 22px 24px;
+
+  background: var(--nexus-topbar-surface);
+}
+
+/* =========================================================
+   SUBCATEGORY
+   ========================================================= */
+
+.component-subcategory {
+  display: none;
+
+  animation: nexusComponentFade 0.15s ease;
+}
+
+.component-subcategory.active {
+  display: block;
+}
+
+@keyframes nexusComponentFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   SUBCATEGORY HEADER
+   ========================================================= */
+
+.component-subcategory-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+
+  padding-bottom: 14px;
+
+  border-bottom: 1px solid var(--nexus-topbar-border);
+}
+
+.component-subcategory-title {
+  color: var(--nexus-topbar-text);
+
+  font-size: 14px;
+
+  font-weight: 650;
+
+  letter-spacing: -0.01em;
+}
+
+.component-subcategory-description {
+  margin-top: 4px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
+   SUBCATEGORY GRID
+   ========================================================= */
+
+.component-subcategory-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 4px;
+}
+
+/* =========================================================
+   SUBCATEGORY ITEM
+   ========================================================= */
+
+.component-subcategory-item {
+  min-height: 38px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 10px;
+
+  border-radius: 6px;
+
+  color: var(--nexus-topbar-text-secondary);
+
+  font-size: 11px;
+
+  font-weight: 450;
+
+  text-decoration: none;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.component-subcategory-item:hover {
+  background: var(--nexus-topbar-hover);
+
+  color: var(--nexus-topbar-text);
+}
+
+.component-subcategory-item i:first-child {
+  width: 15px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 12px;
+
+  text-align: center;
+}
+
+.component-subcategory-item > i:last-child {
+  margin-left: auto;
+
+  color: #b6bdc5;
+
+  font-size: 9px;
+
+  opacity: 0;
+
+  transform: translateX(-3px);
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.component-subcategory-item:hover > i:last-child {
+  opacity: 1;
+
+  transform: translateX(0);
+}
+
+/* =========================================================
+   ACTIVE SUBCATEGORY
+   ========================================================= */
+
+.component-subcategory-item.active {
+  background: var(--nexus-topbar-active);
+
+  color: var(--nexus-topbar-active-text);
+
+  font-weight: 600;
+}
+
+.component-subcategory-item.active > i {
+  color: var(--nexus-topbar-active-text);
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .nexus-components-dropdown {
+    width: min(680px, calc(100vw - 30px));
+
+    right: 0 !important;
+
+    left: auto !important;
+
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   SMALL TABLET
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+  .components-menu {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .component-category-description {
+    display: none;
+  }
+
+  .component-category-btn {
+    min-height: 44px;
+  }
+
+  .components-subcategory-panel {
+    padding: 18px;
+  }
+
+  .component-subcategory-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .component-subcategory {
+    animation: none;
+  }
+
+  .component-category-btn,
+  .component-category-arrow,
+  .component-subcategory-item {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   BADGE
+   ========================================================= */
+
+.nexus-menu-badge {
+  min-width: 18px;
+
+  height: 18px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-left: auto;
+
+  padding: 0 5px;
+
+  border-radius: 9px;
+
+  background: #cf222e;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 650;
+
+  line-height: 1;
+}
+
+/* =========================================================
+   TOPBAR ACTIONS
+   ========================================================= */
+
+.topbar-actions {
+  flex: 0 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+}
+
+/* =========================================================
+   TOPBAR ACTION
+   ========================================================= */
+
+.topbar-action {
+  position: relative;
+
+  width: 36px;
+
+  height: 36px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 8px;
+
+  color: var(--nexus-topbar-text-secondary);
+
+  text-decoration: none;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.topbar-action:hover {
+  background: var(--nexus-topbar-hover);
+
+  color: var(--nexus-topbar-text);
+}
+
+.topbar-action.active {
+  background: var(--nexus-topbar-active);
+
+  color: var(--nexus-topbar-active-text);
+}
+
+.topbar-action i {
+  font-size: 15px;
+}
+
+/* =========================================================
+   NOTIFICATION ACTION
+   ========================================================= */
+
+.notification-action .nexus-menu-badge {
+  position: absolute;
+
+  top: 3px;
+
+  right: 2px;
+
+  min-width: 15px;
+
+  height: 15px;
+
+  padding: 0 4px;
+
+  font-size: 8px;
+}
+
+/* =========================================================
+   USER
+   ========================================================= */
+
+.topbar-user {
+  margin-left: 4px;
+}
+
+.topbar-user-toggle {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px 3px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nexus-topbar-text);
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.topbar-user-toggle:hover,
+.topbar-user-toggle[aria-expanded="true"] {
+  background: var(--nexus-topbar-hover);
+  color: var(--nexus-topbar-hover-text);
+}
+
+/* Children hardcode their own colors, so flip them on hover too */
+.user-name,
+.user-role,
+.user-chevron {
+  transition: color 0.15s ease;
+}
+
+.topbar-user-toggle:hover .user-name,
+.topbar-user-toggle[aria-expanded="true"] .user-name {
+  color: var(--nexus-topbar-hover-text);
+}
+
+.topbar-user-toggle:hover .user-role,
+.topbar-user-toggle:hover .user-chevron,
+.topbar-user-toggle[aria-expanded="true"] .user-role,
+.topbar-user-toggle[aria-expanded="true"] .user-chevron {
+  color: var(--nexus-topbar-hover-text);
+  opacity: 0.75; /* keeps the role/chevron secondary */
+}
+
+/* =========================================================
+   USER AVATAR
+   ========================================================= */
+
+.user-avatar {
+  width: 30px;
+
+  height: 30px;
+
+  flex: 0 0 30px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background: #0969da;
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  font-weight: 650;
+}
+
+.user-avatar img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center 20%;
+
+  display: block;
+  
+  border-radius: inherit;
+}
+
+/* =========================================================
+   USER DETAILS
+   ========================================================= */
+
+.user-details {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  line-height: 1.15;
+}
+
+.user-name {
+  max-width: 90px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  color: var(--nexus-topbar-text);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.user-role {
+  margin-top: 2px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 9px;
+}
+
+.user-chevron {
+  margin-left: 2px;
+
+  color: var(--nexus-topbar-text-muted);
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   USER DROPDOWN
+   ========================================================= */
+
+.nexus-user-dropdown {
+  min-width: 210px;
+
+  margin-top: 8px !important;
+
+  padding: 7px;
+
+  border: 1px solid var(--nexus-topbar-border);
+
+  border-radius: var(--nexus-topbar-dropdown-radius);
+
+  background: var(--nexus-topbar-surface);
+
+  box-shadow: var(--nexus-topbar-shadow);
+}
+
+.nexus-user-dropdown .dropdown-item {
+  min-height: 35px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 7px 10px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+}
+
+.nexus-user-dropdown .dropdown-item i {
+  width: 16px;
+
+  text-align: center;
+}
+
+.nexus-user-dropdown .dropdown-divider {
+  margin: 6px 4px;
+}
+
+/* =========================================================
+   MOBILE BUTTON
+   ========================================================= */
+
+.topbar-mobile-toggle {
+  display: none;
+
+  width: 36px;
+
+  height: 36px;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 18px;
+}
+
+.topbar-mobile-toggle i {
+  color: inherit;
+}
+
+/* Hover only on devices that really hover (prevents sticky hover on touch) */
+@media (hover: hover) {
+  .topbar-mobile-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+  }
+}
+
+/* Pressed / menu open: translucent, icon stays white */
+.topbar-mobile-toggle:active,
+.topbar-mobile-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* =========================================================
+   MOBILE PANEL
+   ========================================================= */
+
+.topbar-mobile-panel {
+  display: none;
+}
+
+/* =========================================================
+   TOOLTIP
+   ========================================================= */
+
+[data-tooltip] {
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  [data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+
+    top: calc(100% + 8px);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 2000;
+
+    padding: 5px 8px;
+
+    border-radius: 5px;
+
+    background: #24292f;
+
+    color: #ffffff;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1350px) {
+  .topbar-inner {
+    padding: 0 15px;
+
+    gap: 10px;
+  }
+
+  .topbar-brand {
+    min-width: 160px;
+  }
+
+  .top-nav-item {
+    padding: 0 7px;
+
+    font-size: 11px;
+  }
+
+  .top-nav-item i {
+    font-size: 13px;
+  }
+
+  .action-label {
+    display: none;
+  }
+}
+
+/* =========================================================
+   SMALL DESKTOP / TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .brand-version {
+    display: none;
+  }
+
+  .topbar-brand {
+    min-width: 130px;
+  }
+
+  .top-nav-item span {
+    display: none;
+  }
+
+  .top-nav-item {
+    width: 38px;
+
+    padding: 0;
+  }
+
+  .nav-chevron {
+    display: none;
+  }
+
+  .top-nav-item i {
+    font-size: 15px;
+  }
+
+  .nexus-components-dropdown {
+    left: auto !important;
+
+    right: 0 !important;
+
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .app-topbar {
+    height: var(--nexus-topbar-height);
+  }
+
+  .topbar-inner {
+    padding: 0 14px;
+  }
+
+  .topbar-nav {
+    display: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+
+  .topbar-action {
+    display: none;
+  }
+
+  .topbar-user {
+    display: none;
+  }
+
+  .topbar-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .topbar-brand {
+    min-width: auto;
+  }
+
+  .brand-version {
+    display: none;
+  }
+
+  /* ---------------------------------------------
+       MOBILE PANEL
+    ---------------------------------------------- */
+
+  .topbar-mobile-panel {
+    position: fixed;
+
+    top: var(--nexus-topbar-height);
+
+    left: 0;
+
+    width: min(360px, 90vw);
+
+    height: calc(100vh - var(--nexus-topbar-height));
+
+    display: block;
+
+    overflow-y: auto;
+
+    background: var(--nexus-topbar-surface);
+
+    border-right: 1px solid var(--nexus-topbar-border);
+
+    box-shadow: 10px 0 30px rgba(31, 35, 40, 0.12);
+
+    transform: translateX(-100%);
+
+    transition: transform 0.22s ease;
+
+    z-index: 1040;
+  }
+
+  .topbar-mobile-panel.is-open {
+    transform: translateX(0);
+  }
+
+  /* ---------------------------------------------
+       MOBILE OVERLAY
+    ---------------------------------------------- */
+
+  .topbar-mobile-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1035;
+
+    background: rgba(31, 35, 40, 0.25);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .topbar-mobile-overlay.is-visible {
+    opacity: 1;
+
+    visibility: visible;
+  }
+
+  /* ---------------------------------------------
+       MOBILE NAV INNER
+    ---------------------------------------------- */
+
+  .mobile-nav-inner {
+    padding: 14px;
+  }
+
+  /* ---------------------------------------------
+       MOBILE NAV ITEM
+    ---------------------------------------------- */
+
+  .mobile-nav-item {
+    min-height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 8px 10px;
+
+    margin-bottom: 2px;
+
+    border-radius: 7px;
+
+    color: var(--nexus-topbar-text-secondary);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    text-decoration: none;
+  }
+
+  .mobile-nav-item:hover {
+    background: var(--nexus-topbar-hover);
+
+    color: var(--nexus-topbar-text);
+  }
+
+  .mobile-nav-item.active {
+    background: var(--nexus-topbar-active);
+
+    color: var(--nexus-topbar-active-text);
+
+    font-weight: 600;
+  }
+
+  .mobile-nav-item i {
+    width: 18px;
+
+    font-size: 15px;
+
+    text-align: center;
+  }
+
+  /* ---------------------------------------------
+       MOBILE SECTIONS
+    ---------------------------------------------- */
+
+  .mobile-nav-section {
+    margin-top: 18px;
+  }
+
+  .mobile-nav-label {
+    margin: 0 10px 7px;
+
+    color: var(--nexus-topbar-text-muted);
+
+    font-size: 10px;
+
+    font-weight: 650;
+
+    letter-spacing: 0.06em;
+
+    text-transform: uppercase;
+  }
+
+  /* ---------------------------------------------
+       MOBILE SUBGROUP
+    ---------------------------------------------- */
+
+  .mobile-nav-subgroup {
+    margin: 4px 0 10px;
+
+    padding: 6px 0;
+
+    border-bottom: 1px solid var(--nexus-topbar-border);
+  }
+
+  .mobile-nav-subtitle {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 10px;
+
+    color: var(--nexus-topbar-text);
+
+    font-size: 11px;
+
+    font-weight: 650;
+  }
+
+  .mobile-nav-subtitle i {
+    color: var(--nexus-topbar-primary);
+  }
+
+  .mobile-nav-child {
+    min-height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 5px 10px 5px 36px;
+
+    border-radius: 6px;
+
+    color: var(--nexus-topbar-text-secondary);
+
+    font-size: 11px;
+
+    text-decoration: none;
+  }
+
+  .mobile-nav-child:hover {
+    background: var(--nexus-topbar-hover);
+
+    color: var(--nexus-topbar-text);
+  }
+
+  .mobile-nav-child.active {
+    background: var(--nexus-topbar-active);
+
+    color: var(--nexus-topbar-active-text);
+
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------
+       MOBILE ACCOUNT
+    ---------------------------------------------- */
+
+  .mobile-account-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+    padding: 12px;
+
+    border: 1px solid var(--nexus-topbar-border);
+
+    border-radius: 9px;
+
+    background: var(--nexus-topbar-surface-alt);
+  }
+
+  .mobile-account-card .user-details {
+    flex: 1;
+  }
+
+  .mobile-account-link {
+    width: 32px;
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 7px;
+
+    color: var(--nexus-topbar-text-secondary);
+
+    text-decoration: none;
+  }
+
+  .mobile-account-link:hover {
+    background: var(--nexus-topbar-surface);
+
+    color: var(--nexus-topbar-text);
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .topbar-brand .brand-name {
+    font-size: 13px;
+  }
+
+  .brand-mark {
+    width: 32px;
+
+    height: 32px;
+
+    flex-basis: 32px;
+  }
+
+  .topbar-mobile-panel {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .top-nav-item,
+  .topbar-action,
+  .topbar-mobile-panel,
+  .topbar-mobile-overlay,
+  .component-menu-item {
+    transition: none;
+  }
+}
+.topbar-mobile-panel,
+.nexus-top-dropdown,
+.nexus-user-dropdown,
+.nexus-components-dropdown {
+  --nexus-topbar-text: var(--nexus-topbar-text-old);
+  --nexus-topbar-text-secondary: var(--nexus-topbar-text-secondary-old);
+  --nexus-topbar-text-muted: var(--nexus-topbar-text-muted-old);
+}
